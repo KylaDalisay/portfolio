@@ -1,0 +1,48 @@
+---
+import Icon from './Icon.astro';
+import type { Project } from '../data/placeholder';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+---
+
+<article class="card project reveal">
+  <div class="cover" aria-hidden="true"><span>{project.category}</span></div>
+  <div class="body">
+    <div class="meta">
+      <span class="tag">{project.category}</span>
+      {project.featured && <span class="tag tag-pink">Featured</span>}
+      <time>{project.date}</time>
+    </div>
+    <h3>{project.title}</h3>
+    <p>{project.summary}</p>
+    <div class="tag-row">
+      {project.tech.map((t) => <span class="tag tag-sky">{t}</span>)}
+    </div>
+    <div class="link-row">
+      <a href={`/projects/${project.slug}`}>View Details <Icon name="arrow-right" size={16} /></a>
+      {project.github && (
+        <a href={project.github}>GitHub <Icon name="external" size={14} /></a>
+      )}
+    </div>
+  </div>
+</article>
+
+<style>
+  .project { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .cover {
+    height: 150px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--primary-soft), var(--pink-soft), var(--sky-soft));
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .body { padding: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; flex: 1; }
+  .body p, .body h3 { margin: 0; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  time { margin-left: auto; color: var(--muted); font-size: 0.85rem; }
+  .link-row { margin-top: auto; }
+</style>

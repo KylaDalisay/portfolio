@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ExperienceItem from '../components/ExperienceItem.astro';
+import { experience } from '../data/placeholder';
+---
+
+<BaseLayout title="Experience" description="Internships, leadership, training, and more.">
+  <div class="container">
+    <header class="page-hero">
+      <p class="eyebrow">Experience</p>
+      <h1>My journey so far</h1>
+      <p class="lead">Internships, leadership, academic work, and training.</p>
+    </header>
+    <ol class="timeline section">
+      {experience.map((e) => <ExperienceItem item={e} />)}
+    </ol>
+  </div>
+</BaseLayout>

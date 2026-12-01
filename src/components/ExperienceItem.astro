@@ -1,0 +1,24 @@
+---
+import type { ExperienceEntry } from '../data/placeholder';
+
+interface Props {
+  item: ExperienceEntry;
+}
+const { item } = Astro.props;
+---
+
+<li class="reveal">
+  <span class="dot" aria-hidden="true"></span>
+  <div class="card">
+    <div class="meta">
+      <span class="tag tag-pink">{item.type}</span>
+      <span>{item.period}</span>
+    </div>
+    <h3>{item.position}</h3>
+    <p class="org">{item.organization}</p>
+    <p>{item.description}</p>
+    <div class="tag-row">
+      {item.skills.map((s) => <span class="tag">{s}</span>)}
+    </div>
+  </div>
+</li>

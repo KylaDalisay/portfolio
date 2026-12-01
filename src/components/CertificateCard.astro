@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import type { Certificate } from '../data/placeholder';
+
+interface Props {
+  cert: Certificate;
+}
+const { cert } = Astro.props;
+---
+
+<article class="card cert reveal">
+  <div class="badge"><Icon name="award" size={26} /></div>
+  <h3>{cert.title}</h3>
+  <p class="org">{cert.issuer}</p>
+  <p class="date">Issued {cert.date}</p>
+  <div class="tag-row">
+    {cert.skills.map((s) => <span class="tag tag-sky">{s}</span>)}
+  </div>
+  {cert.url && (
+    <p class="link-row">
+      <a href={cert.url}>View credential <Icon name="external" size={14} /></a>
+    </p>
+  )}
+</article>
+
+<style>
+  .badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 1rem;
+  }
+  .date { color: var(--muted); font-size: 0.9rem; }
+  .link-row { margin: 1rem 0 0; }
+</style>

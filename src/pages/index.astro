@@ -1,16 +1,134 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ExperienceItem from '../components/ExperienceItem.astro';
+import CertificateCard from '../components/CertificateCard.astro';
+import { profile, interests, projects, experience, certificates } from '../data/placeholder';
+
+const featured = projects.filter((p) => p.featured).slice(0, 3);
+const initials = profile.name
+  .split(' ')
+  .map((w) => w[0])
+  .join('')
+  .slice(0, 2);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Home">
+  <section class="hero section">
+    <span class="blob b1" aria-hidden="true"></span>
+    <span class="blob b2" aria-hidden="true"></span>
+    <div class="container hero-grid">
+      <div class="stack">
+        <span class="tag">{profile.title}</span>
+        <h1>Hi, I'm <em>{profile.name}</em></h1>
+        <p class="lead">{profile.tagline}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/projects">View Projects</a>
+          <a class="btn btn-ghost" href="/contact">Get in Touch</a>
+        </div>
+      </div>
+      <div class="avatar" aria-hidden="true">{initials}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Skills & Interests" title="What I'm into" />
+      <div class="tag-row chips reveal">
+        {interests.map((i) => <span class="tag chip">{i}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Work" title="Featured projects" />
+      <div class="grid-auto">
+        {featured.map((p) => <ProjectCard project={p} />)}
+      </div>
+      <p class="more reveal"><a href="/projects">See all projects →</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Journey" title="Selected experience" />
+      <ol class="timeline">
+        {experience.slice(0, 2).map((e) => <ExperienceItem item={e} />)}
+      </ol>
+      <p class="more reveal"><a href="/experience">Full experience →</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Credentials" title="Certificates" />
+      <div class="grid-auto">
+        {certificates.slice(0, 3).map((c) => <CertificateCard cert={c} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container cta card reveal">
+      <h2>Let's work together</h2>
+      <p class="lead">Looking for an intern, collaborator, or teammate? I'd love to hear from you.</p>
+      <a class="btn btn-primary" href="/contact">Contact me</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { position: relative; overflow: hidden; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    position: relative;
+  }
+  .hero em {
+    font-style: normal;
+    background: linear-gradient(90deg, var(--primary), #e879b9, #38bdf8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .stack h1, .stack p { margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  .avatar {
+    justify-self: center;
+    width: min(70vw, 280px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--on-primary);
+    background: linear-gradient(135deg, var(--primary), #e879b9 60%, #38bdf8);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    opacity: 0.7;
+    animation: float 7s ease-in-out infinite;
+  }
+  .b1 { width: 90px; height: 90px; background: var(--pink-soft); top: 10%; right: 8%; }
+  .b2 { width: 60px; height: 60px; background: var(--sky-soft); bottom: 12%; left: 4%; animation-delay: -3s; }
+
+  .chip { font-size: 0.95rem; padding: 0.45rem 1rem; }
+  .more { margin-top: 1.5rem; font-weight: 600; }
+  .cta { text-align: center; padding: clamp(2rem, 5vw, 3.5rem); }
+  .cta .btn { margin-top: 0.5rem; }
+
+  @media (max-width: 800px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .avatar { order: -1; }
+  }
+</style>

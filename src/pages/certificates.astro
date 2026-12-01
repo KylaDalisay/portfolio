@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CertificateCard from '../components/CertificateCard.astro';
+import { certificates } from '../data/placeholder';
+---
+
+<BaseLayout title="Certificates" description="Certificates and credentials.">
+  <div class="container">
+    <header class="page-hero">
+      <p class="eyebrow">Certificates</p>
+      <h1>Credentials</h1>
+      <p class="lead">Courses and certifications I've completed.</p>
+    </header>
+    <div class="grid-auto section">
+      {certificates.map((c) => <CertificateCard cert={c} />)}
+    </div>
+  </div>
+</BaseLayout>
