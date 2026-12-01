@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getProjects } from '../lib/content';
+
+const projects = await getProjects();
+---
+
+<BaseLayout title="Projects" description="Selected projects across AI, computer vision, embedded systems, and more.">
+  <div class="container">
+    <header class="page-hero">
+      <p class="eyebrow">Projects</p>
+      <h1>Things I've built</h1>
+      <p class="lead">A selection of projects across AI, automation, and engineering.</p>
+    </header>
+    {projects.length === 0 ? (
+      <p class="card section">No projects published yet. Check back soon.</p>
+    ) : (
+      <div class="grid-auto section">
+        {projects.map((p) => <ProjectCard project={p} />)}
+      </div>
+    )}
+  </div>
+</BaseLayout>

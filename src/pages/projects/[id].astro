@@ -1,0 +1,73 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { getProjects, formatPeriod } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const period = formatPeriod(d.startDate, d.endDate);
+---
+
+<BaseLayout title={d.title} description={d.summary}>
+  <article class="container detail">
+    <a class="back" href="/projects">← All projects</a>
+
+    <header class="page-hero">
+      <div class="tag-row">
+        <span class="tag">{d.category}</span>
+        {d.featured && <span class="tag tag-pink">Featured</span>}
+      </div>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.summary}</p>
+      <p class="period">{period}</p>
+      <div class="actions">
+        {d.github && <a class="btn btn-ghost" href={d.github}><Icon name="github" size={18} /> GitHub</a>}
+        {d.notion && <a class="btn btn-ghost" href={d.notion}>Case study</a>}
+        {d.demo && <a class="btn btn-primary" href={d.demo}>Live demo</a>}
+      </div>
+    </header>
+
+    {d.cover && <img class="cover-img" src={d.cover} alt={`${d.title} cover`} />}
+
+    <div class="stack content">
+      <section>
+        <h2>Overview</h2>
+        <div class="prose"><Content /></div>
+      </section>
+      {d.problem && <section><h2>The problem</h2><p>{d.problem}</p></section>}
+      {d.objectives.length > 0 && (
+        <section><h2>Objectives</h2><ul>{d.objectives.map((o) => <li>{o}</li>)}</ul></section>
+      )}
+      {d.keyFeatures.length > 0 && (
+        <section><h2>Key features</h2><ul>{d.keyFeatures.map((f) => <li>{f}</li>)}</ul></section>
+      )}
+      {d.results && <section><h2>Results</h2><p>{d.results}</p></section>}
+      {d.lessons && <section><h2>Lessons learned</h2><p>{d.lessons}</p></section>}
+      {d.tech.length > 0 && (
+        <section>
+          <h2>Built with</h2>
+          <div class="tag-row">{d.tech.map((t) => <span class="tag tag-sky">{t}</span>)}</div>
+        </section>
+      )}
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .detail { padding-bottom: 5rem; max-width: 800px; }
+  .back { display: inline-block; margin-top: 2rem; font-weight: 600; }
+  .period { color: var(--muted); font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+  .cover-img { border-radius: var(--radius); margin: 1.5rem 0; width: 100%; }
+  .content { margin-top: 2rem; }
+  .content ul { padding-left: 1.2rem; }
+  .content li { margin-bottom: 0.4rem; }
+  .prose :global(p) { margin: 0 0 1em; }
+</style>

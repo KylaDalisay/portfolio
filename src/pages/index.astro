@@ -4,9 +4,13 @@ import SectionHeading from '../components/SectionHeading.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ExperienceItem from '../components/ExperienceItem.astro';
 import CertificateCard from '../components/CertificateCard.astro';
-import { profile, interests, projects, experience, certificates } from '../data/placeholder';
+import { getProfile, getFeaturedProjects, getExperience, getCertificates } from '../lib/content';
 
-const featured = projects.filter((p) => p.featured).slice(0, 3);
+const profile = await getProfile();
+const interests = profile.interests;
+const featured = await getFeaturedProjects(3);
+const experience = await getExperience();
+const certificates = await getCertificates();
 const initials = profile.name
   .split(' ')
   .map((w) => w[0])

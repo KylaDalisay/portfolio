@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
-import { profile } from '../data/placeholder';
+import { getProfile } from '../lib/content';
+
+const profile = await getProfile();
 ---
 
 <BaseLayout title="Contact" description={`Get in touch with ${profile.name}.`}>

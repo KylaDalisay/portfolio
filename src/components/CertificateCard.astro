@@ -1,24 +1,28 @@
 ---
 import Icon from './Icon.astro';
-import type { Certificate } from '../data/placeholder';
+import type { CollectionEntry } from 'astro:content';
+import { formatMonth } from '../lib/content';
 
 interface Props {
-  cert: Certificate;
+  cert: CollectionEntry<'certificates'>;
 }
-const { cert } = Astro.props;
+const d = Astro.props.cert.data;
 ---
 
 <article class="card cert reveal">
   <div class="badge"><Icon name="award" size={26} /></div>
-  <h3>{cert.title}</h3>
-  <p class="org">{cert.issuer}</p>
-  <p class="date">Issued {cert.date}</p>
+  <h3>{d.title}</h3>
+  <p class="org">{d.issuer}</p>
+  <p class="date">
+    Issued {formatMonth(d.issueDate)}{d.expirationDate && ` · Expires ${formatMonth(d.expirationDate)}`}
+  </p>
   <div class="tag-row">
-    {cert.skills.map((s) => <span class="tag tag-sky">{s}</span>)}
+    {d.skills.map((s) => <span class="tag tag-sky">{s}</span>)}
   </div>
-  {cert.url && (
+  {(d.credentialUrl || d.file) && (
     <p class="link-row">
-      <a href={cert.url}>View credential <Icon name="external" size={14} /></a>
+      {d.credentialUrl && <a href={d.credentialUrl}>View credential <Icon name="external" size={14} /></a>}
+      {d.file && <a href={d.file}>View file <Icon name="external" size={14} /></a>}
     </p>
   )}
 </article>

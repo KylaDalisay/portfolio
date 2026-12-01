@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { getProfile, getSkills } from '../lib/content';
+
+const profile = await getProfile();
+const skills = await getSkills();
+---
+
+<BaseLayout title="About" description={`About ${profile.name}, ${profile.title}.`}>
+  <div class="container">
+    <header class="page-hero">
+      <p class="eyebrow">About me</p>
+      <h1>A bit about me</h1>
+      <p class="lead">{profile.intro}</p>
+    </header>
+
+    <div class="grid-auto about-grid section">
+      {profile.education.map((e) => (
+        <article class="card reveal">
+          <h3>Education</h3>
+          <p class="org">{e.school}</p>
+          <p>{e.degree}{e.expected && `, expected ${e.expected}`}.</p>
+        </article>
+      ))}
+      <article class="card reveal">
+        <h3>Professional interests</h3>
+        <div class="tag-row">
+          {profile.interests.map((i) => <span class="tag">{i}</span>)}
+        </div>
+      </article>
+      <article class="card reveal">
+        <h3>Technical skills</h3>
+        <div class="tag-row">
+          {skills.map((s) => <span class="tag tag-sky">{s.data.name}</span>)}
+        </div>
+      </article>
+      <article class="card reveal">
+        <h3>Career direction</h3>
+        <p>{profile.careerInterests}</p>
+      </article>
+      <article class="card reveal">
+        <h3>Personal strengths</h3>
+        <div class="tag-row">
+          {profile.strengths.map((s) => <span class="tag tag-pink">{s}</span>)}
+        </div>
+      </article>
+    </div>
+
+    {profile.resume && (
+      <div class="reveal resume">
+        <a class="btn btn-primary" href={profile.resume} download>
+          <Icon name="download" size={18} /> Download resume
+        </a>
+      </div>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .about-grid { padding-top: 2rem; }
+  .resume { padding-bottom: 5rem; }
+</style>

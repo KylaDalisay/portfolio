@@ -1,0 +1,7 @@
+{
+  "title": "Sample Certificate One",
+  "issuer": "Issuing Organization",
+  "issueDate": "2026-01",
+  "skills": ["Skill"],
+  "status": "published"
+}

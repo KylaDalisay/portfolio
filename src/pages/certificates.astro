@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CertificateCard from '../components/CertificateCard.astro';
-import { certificates } from '../data/placeholder';
+import { getCertificates } from '../lib/content';
+
+const certificates = await getCertificates();
 ---
 
 <BaseLayout title="Certificates" description="Certificates and credentials.">
@@ -11,8 +13,12 @@ import { certificates } from '../data/placeholder';
       <h1>Credentials</h1>
       <p class="lead">Courses and certifications I've completed.</p>
     </header>
-    <div class="grid-auto section">
-      {certificates.map((c) => <CertificateCard cert={c} />)}
-    </div>
+    {certificates.length === 0 ? (
+      <p class="card section">No certificates published yet.</p>
+    ) : (
+      <div class="grid-auto section">
+        {certificates.map((c) => <CertificateCard cert={c} />)}
+      </div>
+    )}
   </div>
 </BaseLayout>

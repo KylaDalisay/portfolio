@@ -1,24 +1,37 @@
 ---
-import type { ExperienceEntry } from '../data/placeholder';
+import type { CollectionEntry } from 'astro:content';
+import { formatPeriod } from '../lib/content';
 
 interface Props {
-  item: ExperienceEntry;
+  item: CollectionEntry<'experience'>;
 }
-const { item } = Astro.props;
+const d = Astro.props.item.data;
+const period = formatPeriod(d.startDate, d.endDate, d.current);
 ---
 
 <li class="reveal">
   <span class="dot" aria-hidden="true"></span>
   <div class="card">
     <div class="meta">
-      <span class="tag tag-pink">{item.type}</span>
-      <span>{item.period}</span>
+      <span class="tag tag-pink">{d.type}</span>
+      {period && <span>{period}</span>}
     </div>
-    <h3>{item.position}</h3>
-    <p class="org">{item.organization}</p>
-    <p>{item.description}</p>
+    <h3>{d.position}</h3>
+    <p class="org">{d.organization}</p>
+    <p>{d.description}</p>
+    {d.responsibilities.length > 0 && (
+      <ul>{d.responsibilities.map((r) => <li>{r}</li>)}</ul>
+    )}
+    {d.achievements.length > 0 && (
+      <ul>{d.achievements.map((a) => <li>{a}</li>)}</ul>
+    )}
     <div class="tag-row">
-      {item.skills.map((s) => <span class="tag">{s}</span>)}
+      {d.skills.map((s) => <span class="tag">{s}</span>)}
     </div>
   </div>
 </li>
+
+<style>
+  ul { margin: 0 0 1rem; padding-left: 1.2rem; color: var(--muted); }
+  ul li { margin-bottom: 0.3rem; }
+</style>

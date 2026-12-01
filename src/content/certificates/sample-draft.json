@@ -1,0 +1,7 @@
+{
+  "title": "Sample Draft Certificate (should NOT appear)",
+  "issuer": "Issuing Organization",
+  "issueDate": "2026-03",
+  "skills": ["Skill"],
+  "status": "draft"
+}

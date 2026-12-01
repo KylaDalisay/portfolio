@@ -1,18 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ExperienceItem from '../components/ExperienceItem.astro';
-import { experience } from '../data/placeholder';
+import { getExperience } from '../lib/content';
+
+const experience = await getExperience();
 ---
 
-<BaseLayout title="Experience" description="Internships, leadership, training, and more.">
+<BaseLayout title="Experience" description="Leadership, internships, training, and more.">
   <div class="container">
     <header class="page-hero">
       <p class="eyebrow">Experience</p>
       <h1>My journey so far</h1>
-      <p class="lead">Internships, leadership, academic work, and training.</p>
+      <p class="lead">Leadership, internships, academic work, and training.</p>
     </header>
-    <ol class="timeline section">
-      {experience.map((e) => <ExperienceItem item={e} />)}
-    </ol>
+    {experience.length === 0 ? (
+      <p class="card section">No experience published yet.</p>
+    ) : (
+      <ol class="timeline section">
+        {experience.map((e) => <ExperienceItem item={e} />)}
+      </ol>
+    )}
   </div>
 </BaseLayout>

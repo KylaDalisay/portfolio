@@ -1,0 +1,8 @@
+[
+  { "id": "python", "name": "Python", "category": "Programming", "level": "Intermediate", "order": 1 },
+  { "id": "cpp", "name": "C++", "category": "Programming", "level": "Intermediate", "order": 2 },
+  { "id": "opencv", "name": "OpenCV", "category": "AI and Agentic AI", "order": 3 },
+  { "id": "arduino", "name": "Arduino", "category": "Engineering & Design", "order": 4 },
+  { "id": "solidworks", "name": "SolidWorks", "category": "Engineering & Design", "level": "Intermediate", "order": 5 },
+  { "id": "autocad", "name": "AutoCAD", "category": "Engineering & Design", "level": "Intermediate", "order": 6 }
+]

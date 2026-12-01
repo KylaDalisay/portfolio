@@ -1,8 +1,10 @@
+
 ---
 import '@fontsource-variable/plus-jakarta-sans';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { getProfile } from '../lib/content';
 
 interface Props {
   title: string;
@@ -13,6 +15,8 @@ const {
   title,
   description = 'Computer Engineering student exploring AI, cloud, networking, and IT systems.',
 } = Astro.props;
+
+const profile = await getProfile();
 
 const fullTitle = title === 'Home' ? 'My Portfolio' : `${title} | My Portfolio`;
 ---
@@ -64,4 +68,4 @@ const fullTitle = title === 'Home' ? 'My Portfolio' : `${title} | My Portfolio`;
     </script>
   </body>
 </html>
-
+\

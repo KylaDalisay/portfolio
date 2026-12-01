@@ -1,4 +1,8 @@
 ---
+import { getProfile } from '../lib/content';
+
+const profile = await getProfile();
+
 const links = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
@@ -12,7 +16,7 @@ const current = Astro.url.pathname;
 
 <header class="site-header">
   <div class="container bar">
-    <a href="/" class="brand">Kyla Dalisay<span>.</span></a>
+    <a href="/" class="brand">{profile.name}<span>.</span></a>
 
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu">
       <span></span><span></span><span></span>

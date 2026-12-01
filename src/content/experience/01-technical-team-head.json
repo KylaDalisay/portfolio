@@ -1,0 +1,17 @@
+{
+  "type": "Leadership",
+  "position": "Technical Team Head and Event Head",
+  "organization": "Junior Mechatronics and Robotics Society of the Philippines – PnC Student Chapter",
+  "description": "Lead the chapter’s Technical Team and its competitive divisions, and organize the committees that handle technical needs during events.",
+  "responsibilities": [
+    "Lead the Technical Team and its competitive divisions",
+    "Organize committees that resolve technical issues during events"
+  ],
+  "achievements": [
+    "Led the chapter’s first event, a student webinar on AI and networking in industry",
+    "Leading the second event, a showcase of robotics and computer vision projects"
+  ],
+  "current": true,
+  "skills": ["Leadership", "Event management", "Team coordination"],
+  "status": "published"
+}
