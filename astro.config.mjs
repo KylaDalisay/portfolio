@@ -1,5 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import studioDevApi from './src/integrations/studio-dev-api.ts';
 
-// https://astro.build/config
-export default defineConfig({});
+export default defineConfig({
+  integrations: [studioDevApi()],
+});

@@ -134,3 +134,108 @@ tbody tr:last-child td { border-bottom: 0; }
 .sk.w60 { width: 60%; }
 .sk.w80 { width: 80%; }
 @keyframes shimmer { to { background-position: -200% 0; } }
+
+/* ===== Phase 5: forms, dialogs, toasts, media ===== */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+:is(.studio, .modal) :is(input[type='text'], input[type='search'], input[type='number'], select, textarea) {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+:is(.studio, .modal) :is(input, select, textarea):focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-soft);
+}
+.toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+.toolbar input[type='search'] { flex: 1 1 220px; width: auto; }
+.toolbar select { width: auto; }
+
+.form { display: grid; gap: 1.1rem; max-width: 760px; }
+.form label, .form .label-text, .modal label, .upload label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+.form .check { display: flex; align-items: center; gap: 0.6rem; }
+.form .check input { width: 20px; height: 20px; accent-color: var(--primary); }
+.req { color: #d6336c; }
+.help { margin: 0.3rem 0 0; font-size: 0.85rem; color: var(--muted); }
+.field-error { margin: 0.3rem 0 0; font-size: 0.85rem; color: #d6336c; font-weight: 600; }
+.field-error:empty { display: none; }
+.picker { display: flex; gap: 0.5rem; }
+.repeater { display: grid; gap: 0.75rem; margin-bottom: 0.5rem; }
+.rep-row { display: grid; gap: 0.6rem; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.9rem; margin: 0; }
+.rep-row label { font-size: 0.9rem; margin: 0; }
+.form-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.error-summary {
+  border: 1.5px solid #d6336c;
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+  background: color-mix(in srgb, #d6336c 10%, var(--surface));
+}
+.error-summary ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+.btn-danger { background: #d6336c; color: #fff; }
+.btn-danger:hover { background: #b02a5b; }
+.empty { color: var(--muted); text-align: center; padding: 1.5rem; }
+.row-actions { display: flex; gap: 0.4rem; justify-content: flex-end; }
+
+.modal {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  background: var(--surface);
+  color: var(--text);
+  width: min(92vw, 440px);
+  box-shadow: var(--shadow-lg);
+}
+.modal.wide { width: min(92vw, 760px); max-height: 85dvh; overflow: auto; }
+.modal::backdrop { background: rgba(20, 16, 50, 0.5); }
+.modal h3 { margin-top: 0; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem; }
+
+#toasts {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  gap: 0.5rem;
+  z-index: 100;
+  max-width: min(92vw, 380px);
+}
+.toast {
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--primary);
+  box-shadow: var(--shadow-lg);
+  font-weight: 600;
+  animation: rise 250ms var(--ease);
+}
+.toast.error { border-left-color: #d6336c; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+.upload { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: end; margin-bottom: 1.25rem; }
+.media-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.media-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem;
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+}
+.media-card img, .file-ico { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; background: var(--primary-soft); }
+.file-ico { display: grid; place-items: center; font-weight: 800; color: var(--primary); }
+.media-card .name { font-weight: 600; font-size: 0.85rem; overflow-wrap: anywhere; }
+.media-card .sub { font-size: 0.75rem; color: var(--muted); }
+.pick-btn { cursor: pointer; }
+.pick-btn:hover { border-color: var(--primary); }
+
