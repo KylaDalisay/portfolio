@@ -1,0 +1,28 @@
+---
+import StudioLayout from '../../layouts/StudioLayout.astro';
+import PageHeader from '../../components/studio/PageHeader.astro';
+import StateBox from '../../components/studio/StateBox.astro';
+import StatCard from '../../components/studio/StatCard.astro';
+import StatusBadge from '../../components/studio/StatusBadge.astro';
+---
+
+<StudioLayout title="UI kit">
+  <PageHeader title="Dashboard UI kit" description="Every reusable piece, for testing and reuse in later phases." />
+
+  <section class="stats">
+    <StatCard label="With a number" icon="code" value={7} hint="a hint line" />
+    <StatCard label="Not connected" icon="inbox" pending="Not connected yet" />
+  </section>
+
+  <div class="two">
+    <section class="card"><h3>Loading</h3><StateBox variant="loading" message="Loading projects…" /></section>
+    <section class="card"><h3>Empty</h3><StateBox title="Nothing here yet" message="Add your first item to get started." /></section>
+    <section class="card"><h3>Error</h3><StateBox variant="error" title="Couldn’t load this" message="Something went wrong. Check your connection and try again." /></section>
+    <section class="card">
+      <h3>Status badges</h3>
+      <div class="quick">
+        <StatusBadge status="draft" /><StatusBadge status="review" /><StatusBadge status="published" />
+      </div>
+    </section>
+  </div>
+</StudioLayout>

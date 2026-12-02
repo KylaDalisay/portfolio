@@ -1,0 +1,61 @@
+---
+import StudioLayout from '../../layouts/StudioLayout.astro';
+import StatCard from '../../components/studio/StatCard.astro';
+import StateBox from '../../components/studio/StateBox.astro';
+import Icon from '../../components/Icon.astro';
+import { getProfile } from '../../lib/content';
+import { getContentStats } from '../../lib/studio';
+
+const profile = await getProfile();
+const s = await getContentStats();
+
+const quick = [
+  { label: 'Add Project', href: '/studio/projects', icon: 'plus' },
+  { label: 'Add Section', href: '/studio/sections', icon: 'plus' },
+  { label: 'Add Experience', href: '/studio/experience', icon: 'plus' },
+  { label: 'Add Certificate', href: '/studio/certificates', icon: 'plus' },
+  { label: 'Upload Media', href: '/studio/media', icon: 'image' },
+  { label: 'View Messages', href: '/studio/inbox', icon: 'inbox' },
+] as const;
+---
+
+<StudioLayout title="Overview">
+  <div class="page-head">
+    <div>
+      <h2>Welcome to Portfolio Studio, {profile.name}</h2>
+      <p>Content counts below come from your content files as of the last build.</p>
+    </div>
+  </div>
+
+  <section class="stats" aria-label="Content statistics">
+    <StatCard label="Projects" icon="code" value={s.projects.total} hint={`${s.projects.published} published`} href="/studio/projects" />
+    <StatCard label="Experience entries" icon="briefcase" value={s.experience.total} hint={`${s.experience.published} published`} href="/studio/experience" />
+    <StatCard label="Certificates" icon="award" value={s.certificates.total} hint={`${s.certificates.published} published`} href="/studio/certificates" />
+    <StatCard label="Website sections" icon="layers" pending="Available in Phase 6" />
+    <StatCard label="Published content" icon="rocket" value={s.published} hint="Projects, experience, certificates" />
+    <StatCard label="Draft content" icon="file" value={s.drafts} hint={`${s.review} more ready for review`} />
+    <StatCard label="Contact button clicks" icon="mail" pending="Not connected yet" />
+    <StatCard label="Contact form submissions" icon="inbox" pending="Not connected yet" />
+    <StatCard label="Unread messages" icon="inbox" pending="Not connected yet" />
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <h3>Quick actions</h3>
+      <div class="quick">
+        {quick.map((q) => (
+          <a class="btn btn-ghost sm" href={q.href}><Icon name={q.icon} size={16} /> {q.label}</a>
+        ))}
+        <a class="btn btn-primary sm" href="/" target="_blank" rel="noopener"><Icon name="eye" size={16} /> Preview Website</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Recent activity</h3>
+      <StateBox
+        title="No activity yet"
+        message="Activity history is recorded once the dashboard can save changes. It will appear here."
+      />
+    </section>
+  </div>
+</StudioLayout>

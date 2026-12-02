@@ -1,0 +1,28 @@
+---
+import Icon from '../Icon.astro';
+
+interface Props {
+  variant?: 'empty' | 'error' | 'loading';
+  title?: string;
+  message?: string;
+  actionHref?: string;
+  actionLabel?: string;
+}
+const { variant = 'empty', title, message, actionHref, actionLabel } = Astro.props;
+---
+
+{variant === 'loading' ? (
+  <div class="state" role="status" aria-busy="true" aria-live="polite">
+    <div class="skeleton" aria-hidden="true">
+      <div class="sk"></div><div class="sk w80"></div><div class="sk w60"></div>
+    </div>
+    <p>{message ?? 'Loading…'}</p>
+  </div>
+) : (
+  <div class:list={['state', variant]} role={variant === 'error' ? 'alert' : undefined}>
+    <div class="ico"><Icon name={variant === 'error' ? 'alert' : 'inbox'} size={24} /></div>
+    <h3>{title}</h3>
+    {message && <p>{message}</p>}
+    {actionHref && actionLabel && <a class="btn btn-ghost sm" href={actionHref}>{actionLabel}</a>}
+  </div>
+)}

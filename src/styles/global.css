@@ -35,9 +35,28 @@
   --font: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
-/* Dark mode follows the visitor's system setting */
+/* Dark mode: follows the system until the visitor picks a theme */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --primary: #a78bfa;
+  --primary-hover: #c4b5fd;
+  --primary-soft: #2a2450;
+  --pink-soft: #3a2140;
+  --sky-soft: #14304a;
+  --bg: #131127;
+  --surface: #1c1a38;
+  --border: #2f2b59;
+  --text: #ecebff;
+  --muted: #a9a8cc;
+  --on-primary: #1a1433;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Fallback if JavaScript is off: follow the system setting */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
+    color-scheme: dark;
     --primary: #a78bfa;
     --primary-hover: #c4b5fd;
     --primary-soft: #2a2450;

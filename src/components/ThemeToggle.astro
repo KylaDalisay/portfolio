@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button class="theme-toggle" type="button" aria-label="Switch to dark mode" data-theme-toggle>
+  <span class="when-light"><Icon name="moon" /></span>
+  <span class="when-dark"><Icon name="sun" /></span>
+</button>
+
+<style>
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background var(--fast), color var(--fast);
+  }
+  .theme-toggle:hover { background: var(--primary-soft); color: var(--primary); }
+  .when-light { display: inline-flex; }
+  .when-dark { display: none; }
+  :global(html[data-theme='dark']) .when-light { display: none; }
+  :global(html[data-theme='dark']) .when-dark { display: inline-flex; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+    const root = document.documentElement;
+    const sync = () =>
+      btn.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    sync();
+    btn.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch (e) {}
+      sync();
+    });
+  });
+</script>

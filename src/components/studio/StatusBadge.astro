@@ -1,0 +1,9 @@
+---
+interface Props {
+  status: string;
+}
+const { status } = Astro.props;
+const labels: Record<string, string> = { published: 'Published', review: 'Ready for review', draft: 'Draft', visible: 'Visible', hidden: 'Hidden' };
+---
+
+<span class:list={['badge', status]}>{labels[status] ?? status}</span>
