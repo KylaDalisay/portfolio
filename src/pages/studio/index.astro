@@ -31,8 +31,7 @@ const quick = [
     <StatCard label="Projects" icon="code" value={s.projects.total} hint={`${s.projects.published} published`} href="/studio/projects" />
     <StatCard label="Experience entries" icon="briefcase" value={s.experience.total} hint={`${s.experience.published} published`} href="/studio/experience" />
     <StatCard label="Certificates" icon="award" value={s.certificates.total} hint={`${s.certificates.published} published`} href="/studio/certificates" />
-    <StatCard label="Website sections" icon="layers" pending="Available in Phase 6" />
-    <StatCard label="Published content" icon="rocket" value={s.published} hint="Projects, experience, certificates" />
+    <StatCard label="Website sections" icon="layers" value={s.sections.total} hint={`${s.sections.published} published`} href="/studio/sections" />    <StatCard label="Published content" icon="rocket" value={s.published} hint="Projects, experience, certificates" />
     <StatCard label="Draft content" icon="file" value={s.drafts} hint={`${s.review} more ready for review`} />
     <StatCard label="Contact button clicks" icon="mail" pending="Not connected yet" />
     <StatCard label="Contact form submissions" icon="inbox" pending="Not connected yet" />

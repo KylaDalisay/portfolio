@@ -239,3 +239,34 @@ tbody tr:last-child td { border-bottom: 0; }
 .pick-btn { cursor: pointer; }
 .pick-btn:hover { border-color: var(--primary); }
 
+/* ===== Phase 6: section builder ===== */
+.sec-list { list-style: none; margin: 0; padding: 0; }
+.sec-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem;
+  padding: 0.75rem; margin-bottom: 0.6rem; border: 1px solid var(--border);
+  border-radius: var(--radius-sm); background: var(--surface);
+}
+.sec-main { flex: 1 1 200px; display: grid; }
+.sec-main .sub { color: var(--muted); font-size: 0.85rem; }
+.sec-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; width: 100%; }
+.drag-handle { cursor: grab; }
+.dragging { opacity: 0.45; }
+
+.tpl-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.tpl-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; text-align: left; cursor: pointer; font: inherit; color: var(--text); }
+.tpl-card span:not(.tag) { color: var(--muted); font-size: 0.9rem; }
+.tpl-card:hover { border-color: var(--primary); }
+
+.sec-editor { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; }
+.sec-editor .form { max-width: none; }
+@media (max-width: 1100px) { .sec-editor { grid-template-columns: 1fr; } }
+@media (min-width: 1101px) { .preview-pane { position: sticky; top: 80px; max-height: calc(100dvh - 100px); overflow: auto; } }
+.preview-surface { border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; background: var(--bg); }
+
+.blocks { display: grid; gap: 0.75rem; margin-bottom: 0.75rem; }
+.block { display: grid; gap: 0.6rem; padding: 0.8rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); }
+.block-head { display: flex; align-items: center; gap: 0.5rem; }
+.block-tools { margin-left: auto; display: flex; gap: 0.2rem; }
+.block-body { display: grid; gap: 0.8rem; }
+.add-block { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.add-block select { width: auto; }

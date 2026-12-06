@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionRenderer from '../../components/SectionRenderer.astro';
+import { getSections } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const all = await getSections();
+  return all
+    .filter((s) => s.data.ownPage)
+    .map((section) => ({ params: { slug: section.id }, props: { section } }));
+}
+
+const { section } = Astro.props;
+---
+
+<BaseLayout title={section.data.title} description={section.data.description}>
+  <SectionRenderer section={section} />
+</BaseLayout>

@@ -1,13 +1,18 @@
-
 ---
-import { getProfile } from '../lib/content';
-const profile = await getProfile();
+import { getProfile, getSections } from '../lib/content';
 
+const profile = await getProfile();
 const year = new Date().getFullYear();
+const pages = (await getSections()).filter((s) => s.data.ownPage);
 ---
 
 <footer class="site-footer">
   <div class="container">
+    {pages.length > 0 && (
+      <nav class="more" aria-label="More pages">
+        {pages.map((p) => <a href={`/sections/${p.id}`}>{p.data.title}</a>)}
+      </nav>
+    )}
     <p>© {year} {profile.name}. Built with Astro.</p>
   </div>
 </footer>
@@ -21,4 +26,5 @@ const year = new Date().getFullYear();
     text-align: center;
   }
   .site-footer p { margin: 0; }
-</style>
+  .more { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-bottom: 1rem; font-weight: 600; }
+</style>  

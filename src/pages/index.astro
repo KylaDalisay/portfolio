@@ -1,10 +1,11 @@
 ---
+import SectionRenderer from '../components/SectionRenderer.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ExperienceItem from '../components/ExperienceItem.astro';
 import CertificateCard from '../components/CertificateCard.astro';
-import { getProfile, getFeaturedProjects, getExperience, getCertificates } from '../lib/content';
+import { getFeaturedProjects, getProfile, getProjects, getExperience, getCertificates, getSections } from '../lib/content';
 
 const profile = await getProfile();
 const interests = profile.interests;
@@ -16,6 +17,8 @@ const initials = profile.name
   .map((w) => w[0])
   .join('')
   .slice(0, 2);
+const homeSections = (await getSections()).filter((s) => !s.data.ownPage);
+
 ---
 
 <BaseLayout title="Home">
@@ -73,6 +76,8 @@ const initials = profile.name
       </div>
     </div>
   </section>
+
+{homeSections.map((s) => <SectionRenderer section={s} />)}
 
   <section class="section">
     <div class="container cta card reveal">

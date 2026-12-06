@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 import {
-  projectSchema, experienceSchema, certificateSchema, skillSchema, profileSchema,
+  projectSchema, experienceSchema, certificateSchema, skillSchema, profileSchema, sectionSchema,
 } from './lib/schemas';
 
 const projects = defineCollection({
@@ -24,5 +24,9 @@ const profile = defineCollection({
   loader: glob({ base: './src/content/profile', pattern: '*.json' }),
   schema: profileSchema,
 });
+const sections = defineCollection({
+  loader: glob({ base: './src/content/sections', pattern: '**/*.json' }),
+  schema: sectionSchema,
+});
 
-export const collections = { projects, experience, certificates, skills, profile };
+export const collections = { projects, experience, certificates, skills, profile, sections };

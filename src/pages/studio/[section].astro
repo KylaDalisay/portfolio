@@ -1,5 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
 import StudioLayout from '../../layouts/StudioLayout.astro';
 import PageHeader from '../../components/studio/PageHeader.astro';
 import StateBox from '../../components/studio/StateBox.astro';
@@ -17,9 +16,10 @@ interface Props {
 }
 const { item } = Astro.props;
 
+const isSections = item.id === 'sections';
 const isMedia = item.id === 'media';
 let clientConfig: object | null = null;
-if (Object.hasOwn(configs, item.id)) {
+if (!isSections && Object.hasOwn(configs, item.id)) {
   const { schema: _schema, ...rest } = configs[item.id];
   clientConfig = rest;
 }
@@ -27,7 +27,9 @@ const isEditor = clientConfig !== null || isMedia;
 ---
 
 <StudioLayout title={item.label}>
-  {isEditor ? (
+  {isSections ? (
+    <div id="sections-app"><StateBox variant="loading" message="Loading…" /></div>
+  ) : isEditor ? (
     <div
       id="app"
       data-section={item.id}
@@ -49,5 +51,6 @@ const isEditor = clientConfig !== null || isMedia;
   )}
   <script>
     import '../../scripts/studio-editor';
+    import '../../scripts/studio-sections';
   </script>
 </StudioLayout>

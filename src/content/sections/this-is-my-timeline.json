@@ -1,0 +1,24 @@
+{
+  "title": "This is my timeline",
+  "description": "My roadmap",
+  "template": "featured-activities",
+  "layout": "timeline",
+  "columns": 2,
+  "align": "left",
+  "imageSide": "right",
+  "background": "pink",
+  "accent": "sky",
+  "ownPage": false,
+  "order": 20,
+  "visible": false,
+  "status": "draft",
+  "blocks": [
+    {
+      "type": "card",
+      "title": "My first country to visit",
+      "subtitle": "pelepens",
+      "description": "What happened and why it mattered.",
+      "icon": "rocket"
+    }
+  ]
+}

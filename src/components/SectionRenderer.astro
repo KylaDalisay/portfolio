@@ -1,0 +1,12 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { renderSection } from '../lib/section-render';
+
+interface Props {
+  section: CollectionEntry<'sections'>;
+}
+const { section } = Astro.props;
+const html = renderSection(section.data, `section-${section.id}`);
+---
+
+<Fragment set:html={html} />

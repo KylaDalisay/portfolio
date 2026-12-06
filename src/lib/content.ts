@@ -1,4 +1,5 @@
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -52,4 +53,12 @@ export async function getCertificates() {
 export async function getSkills() {
   const all = await getCollection('skills', ({ data }) => data.visible);
   return all.sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
+}
+
+export async function getSections(): Promise<CollectionEntry<'sections'>[]> {
+  const all = await getCollection('sections', (s: CollectionEntry<'sections'>) => s.data.status === 'published' && s.data.visible);
+  return all.sort(
+    (a: CollectionEntry<'sections'>, b: CollectionEntry<'sections'>) =>
+      a.data.order - b.data.order || a.id.localeCompare(b.id)
+  );
 }

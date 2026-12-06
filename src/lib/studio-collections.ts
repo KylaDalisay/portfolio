@@ -1,7 +1,7 @@
 import { z } from 'astro/zod';
 import {
   projectSchema, experienceSchema, certificateSchema, skillSchema, profileSchema,
-  projectCategories, experienceTypes, skillCategories,
+  projectCategories, experienceTypes, skillCategories, sectionSchema
 } from './schemas';
 
 export const MEDIA_CATEGORIES = ['profile', 'projects', 'certificates', 'gallery', 'documents'] as const;
@@ -153,4 +153,16 @@ export const configs: Record<string, CollectionConfig> = {
       { key: 'resume', label: 'Resume file', type: 'file' },
     ],
   },
+  sections: {
+  label: 'Section',
+  plural: 'Website Sections',
+  kind: 'dir',
+  dir: 'sections',
+  ext: 'json',
+  titleKey: 'title',
+  metaKey: 'template',
+  hasStatus: true,
+  schema: sectionSchema,
+  fields: [],
+},
 };

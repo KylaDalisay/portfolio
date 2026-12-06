@@ -18,23 +18,26 @@ function count(items: { data: { status: string } }[]): StatusCounts {
 }
 
 export async function getContentStats() {
-  const [projects, experience, certificates, skills] = await Promise.all([
+  const [projects, experience, certificates, sections, skills] = await Promise.all([
     getCollection('projects'),
     getCollection('experience'),
     getCollection('certificates'),
+    getCollection('sections'),
     getCollection('skills'),
   ]);
   const p = count(projects);
   const e = count(experience);
   const c = count(certificates);
+  const s = count(sections);
 
   return {
     projects: p,
     experience: e,
     certificates: c,
+    sections: s,
     skills: skills.length,
-    published: p.published + e.published + c.published,
-    review: p.review + e.review + c.review,
-    drafts: p.draft + e.draft + c.draft,
+    published: p.published + e.published + c.published + s.published,
+    review: p.review + e.review + c.review + s.review,
+    drafts: p.draft + e.draft + c.draft + s.draft,
   };
 }

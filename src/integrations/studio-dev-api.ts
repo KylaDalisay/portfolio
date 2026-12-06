@@ -311,6 +311,51 @@ async function mediaRoute(method: string, req: IncomingMessage, url: URL) {
   throw new HttpError(405, 'Method not allowed.');
 }
 
+
+async function reorderSections(req: IncomingMessage) {
+  const { ids } = await readJson(req);
+
+  if (
+    !Array.isArray(ids) ||
+    ids.length > 200 ||
+    ids.some(
+      (i) => typeof i !== 'string' || !ID_RE.test(i)
+    )
+  ) {
+    throw new HttpError(400, 'Invalid list of sections.');
+  }
+
+  const dir = path.join(CONTENT, 'sections');
+
+  // Read everything first, so a missing file stops the whole change.
+  const loaded: { file: string; data: Json }[] = [];
+
+  for (const id of ids as string[]) {
+    const file = path.join(dir, `${id}.json`);
+
+    const text = await fs.readFile(file, 'utf8').catch(() => {
+      throw new HttpError(404, `Section not found: ${id}`);
+    });
+
+    loaded.push({
+      file,
+      data: JSON.parse(text),
+    });
+  }
+
+  for (let n = 0; n < loaded.length; n++) {
+    loaded[n].data.order = (n + 1) * 10;
+
+    await writeAtomic(
+      loaded[n].file,
+      JSON.stringify(loaded[n].data, null, 2) + '\n'
+    );
+  }
+
+  return { ok: true };
+}
+
+
 // ---------- Router ----------
 async function handle(req: IncomingMessage, res: ServerResponse) {
   try {
@@ -321,6 +366,9 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
 
     if (parts.length === 0 || parts[0] === 'ping') return send(res, 200, { ok: true });
     if (parts[0] === 'media') return send(res, 200, await mediaRoute(method, req, url));
+    if (parts[0] === 'sections' && parts[1] === 'reorder' && method === 'POST') {
+  return send(res, 200, await reorderSections(req));
+}
     if (!Object.hasOwn(configs, parts[0])) throw new HttpError(404, 'Unknown collection.');
     send(res, 200, await contentRoute(configs[parts[0]], method, parts[1], req));
   } catch (err) {

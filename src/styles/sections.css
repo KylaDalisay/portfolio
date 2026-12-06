@@ -1,0 +1,56 @@
+/* Styles for sections built in Portfolio Studio. Uses the same tokens as the rest of the site. */
+.sx {
+  padding-block: clamp(2.5rem, 7vw, 5rem);
+  --sx-accent: var(--primary);
+  --sx-accent-soft: var(--primary-soft);
+}
+.sx-accent-pink { --sx-accent: #c2549a; --sx-accent-soft: var(--pink-soft); }
+.sx-accent-sky { --sx-accent: #1d7fb5; --sx-accent-soft: var(--sky-soft); }
+.sx-bg-lavender { background: var(--primary-soft); }
+.sx-bg-pink { background: var(--pink-soft); }
+.sx-bg-sky { background: var(--sky-soft); }
+.sx-bg-white { background: var(--surface); }
+
+.sx-head { max-width: 680px; margin-bottom: 2rem; }
+.sx-head h2 { margin-bottom: 0.4em; }
+.sx-head p { color: var(--muted); font-size: 1.1rem; margin: 0; }
+.sx-intro { max-width: 680px; margin-bottom: 1.5rem; }
+.sx-align-center .sx-head, .sx-align-center .sx-intro { text-align: center; margin-inline: auto; }
+.sx-stack > * + * { margin-top: 1rem; }
+.sx-stack p { margin: 0 0 1em; }
+.sx-heading { margin: 0; }
+
+.sx-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
+@media (max-width: 900px) { .sx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .sx-grid { grid-template-columns: 1fr; } }
+
+.sx-card { display: flex; flex-direction: column; gap: 0.6rem; border-top: 4px solid var(--sx-accent); }
+.sx-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+.sx-card h3, .sx-card p { margin: 0; }
+.sx-sub { color: var(--muted); font-weight: 600; }
+.sx-link { font-weight: 600; margin-top: auto; }
+.sx-ico {
+  width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
+  background: var(--sx-accent-soft); color: var(--sx-accent);
+}
+
+.sx-tool { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.5rem; }
+.sx-tool h3, .sx-tool p { margin: 0; }
+.sx-logo { width: 56px; height: 56px; object-fit: contain; }
+.sx-initial {
+  width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center;
+  font-weight: 800; font-size: 1.4rem; background: var(--sx-accent-soft); color: var(--sx-accent);
+}
+
+.sx-stats { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.sx-stat { text-align: center; display: grid; justify-items: center; gap: 0.35rem; }
+.sx-stat p { margin: 0; color: var(--muted); font-weight: 600; }
+.sx-stat-value { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; color: var(--sx-accent); line-height: 1.1; }
+
+.sx-two { display: grid; gap: 2.5rem; grid-template-columns: 1fr 1fr; align-items: center; }
+.sx-two.img-left .sx-media { order: -1; }
+@media (max-width: 800px) { .sx-two { grid-template-columns: 1fr; } .sx-two.img-left .sx-media { order: 0; } }
+.sx-fig { margin: 0; }
+.sx-fig img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); }
+.sx-fig figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.4rem; }
+.sx-gallery img { aspect-ratio: 4 / 3; object-fit: cover; }
