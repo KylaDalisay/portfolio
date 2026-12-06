@@ -1,3 +1,4 @@
+
 ---
 import StudioLayout from '../../layouts/StudioLayout.astro';
 import PageHeader from '../../components/studio/PageHeader.astro';
@@ -18,8 +19,10 @@ const { item } = Astro.props;
 
 const isSections = item.id === 'sections';
 const isMedia = item.id === 'media';
+const isAdmins = item.id === 'admins';
+
 let clientConfig: object | null = null;
-if (!isSections && Object.hasOwn(configs, item.id)) {
+if (!isSections && !isAdmins && Object.hasOwn(configs, item.id)) {
   const { schema: _schema, ...rest } = configs[item.id];
   clientConfig = rest;
 }
@@ -27,7 +30,9 @@ const isEditor = clientConfig !== null || isMedia;
 ---
 
 <StudioLayout title={item.label}>
-  {isSections ? (
+  {isAdmins ? (
+    <div id="admins-app"><StateBox variant="loading" message="Loading…" /></div>
+  ) : isSections ? (
     <div id="sections-app"><StateBox variant="loading" message="Loading…" /></div>
   ) : isEditor ? (
     <div
@@ -52,5 +57,6 @@ const isEditor = clientConfig !== null || isMedia;
   <script>
     import '../../scripts/studio-editor';
     import '../../scripts/studio-sections';
+    import '../../scripts/studio-admins';
   </script>
 </StudioLayout>

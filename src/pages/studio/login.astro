@@ -1,0 +1,62 @@
+---
+import '@fontsource-variable/plus-jakarta-sans';
+import '../../styles/global.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Sign in | Portfolio Studio</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <main class="login">
+      <div class="card">
+        <h1>Portfolio Studio</h1>
+        <p class="lead">Sign in with GitHub to manage the website.</p>
+        <p id="login-error" role="alert" hidden></p>
+        <a class="btn btn-primary" href="/api/auth/login">Sign in with GitHub</a>
+        <p class="note">Access is by invitation only.</p>
+      </div>
+    </main>
+
+    <script>
+      const messages: Record<string, string> = {
+        state: 'The sign-in expired or was interrupted. Please try again.',
+        github: 'GitHub did not complete the sign-in. Please try again.',
+        not_configured: 'Sign-in is not set up yet. Check the .dev.vars file.',
+        not_invited: 'This GitHub account has not been invited. Ask the site owner for an invitation.',
+        invite: 'That invitation is invalid, expired, or already used.',
+        invite_mismatch: 'That invitation was created for a different GitHub username.',
+        suspended: 'This account is suspended or its access was revoked.',
+        conflict: 'This GitHub username conflicts with an existing account. Contact the owner.',
+        server: 'Something went wrong. Please try again.',
+      };
+      const code = new URLSearchParams(location.search).get('error');
+      const box = document.getElementById('login-error');
+      if (code && box) {
+        box.textContent = Object.hasOwn(messages, code) ? messages[code] : messages.server;
+        box.hidden = false;
+      }
+    </script>
+
+    <style>
+      .login { min-height: 100dvh; display: grid; place-items: center; padding: 1.5rem; }
+      .card { width: min(100%, 420px); text-align: center; display: grid; gap: 0.9rem; justify-items: center; }
+      .card h1 { font-size: 1.8rem; margin: 0; }
+      .card p { margin: 0; }
+      #login-error { color: #d6336c; font-weight: 600; }
+      .note { color: var(--muted); font-size: 0.9rem; }
+    </style>
+  </body>
+</html>

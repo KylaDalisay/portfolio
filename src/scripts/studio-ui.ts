@@ -3,19 +3,22 @@ export interface MediaItem { category: string; name: string; path: string; size:
 export const esc = (s: unknown) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 
-export async function api(path: string, init: { method?: string; json?: unknown } = {}) {
+export async function call(url: string, init: { method?: string; json?: unknown } = {}) {
   const headers: Record<string, string> = { 'X-Studio': '1' };
   let body: string | undefined;
   if (init.json !== undefined) { headers['Content-Type'] = 'application/json'; body = JSON.stringify(init.json); }
-  const res = await fetch('/__studio/api' + path, { method: init.method ?? 'GET', headers, body });
+  const res = await fetch(url, { method: init.method ?? 'GET', headers, body });
   const text = await res.text();
   let data: any = null;
   try { data = text ? JSON.parse(text) : null; } catch {}
   if (!res.ok || data === null) {
-    throw Object.assign(new Error(data?.error ?? `Request failed (${res.status})`), { errors: data?.errors });
+    throw Object.assign(new Error(data?.error ?? `Request failed (${res.status})`), { errors: data?.errors, status: res.status });
   }
   return data;
 }
+
+export const api = (path: string, init: { method?: string; json?: unknown } = {}) =>
+  call('/__studio/api' + path, init);
 
 export function toast(message: string, kind: 'ok' | 'error' = 'ok') {
   let box = document.getElementById('toasts');

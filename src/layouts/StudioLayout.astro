@@ -87,6 +87,7 @@ const groups = navGroups.map((g) => ({ ...g, items: navItems.filter((i) => i.gro
           </button>
           <h1>{title}</h1>
           <div class="right">
+            <div id="whoami" class="whoami"></div>
             <ThemeToggle />
             <a class="btn btn-ghost sm" href="/" target="_blank" rel="noopener"><Icon name="eye" size={16} /> Preview site</a>
             <button class="btn btn-ghost sm" type="button" disabled title="Available after Phase 10">Advanced Content Editor</button>
@@ -136,6 +137,42 @@ const groups = navGroups.map((g) => ({ ...g, items: navItems.filter((i) => i.gro
           localStorage.setItem('studio-sidebar', root.dataset.sb);
         } catch (e) {}
       });
+            // Who is signed in. Only exists through `npm run dev:auth` or when deployed.
+      (async () => {
+        const slot = document.getElementById('whoami');
+        if (!slot) return;
+        const badge = (text: string, title = '') => {
+          const el = document.createElement('span');
+          el.className = 'role-badge';
+          el.textContent = text;
+          el.title = title;
+          return el;
+        };
+        try {
+          const res = await fetch('/api/me', { headers: { 'X-Studio': '1' } });
+          if (!res.ok) throw new Error('no session');
+          const me = await res.json();
+          document.documentElement.dataset.role = me.role;
+          if (me.avatar) {
+            const img = document.createElement('img');
+            img.src = me.avatar; img.alt = ''; img.width = 28; img.height = 28;
+            slot.append(img);
+          }
+          const name = document.createElement('span');
+          name.textContent = me.name || me.login;
+          const out = document.createElement('button');
+          out.type = 'button';
+          out.className = 'btn btn-ghost sm';
+          out.textContent = 'Sign out';
+          out.addEventListener('click', async () => {
+            await fetch('/api/auth/logout', { method: 'POST', headers: { 'X-Studio': '1' } });
+            location.href = '/studio/login';
+          });
+          slot.append(name, badge(({ owner: 'Owner', admin: 'Administrator', editor: 'Editor', viewer: 'Viewer' } as Record<string, string>)[me.role] ?? me.role), out);
+        } catch {
+          slot.append(badge('Local mode', 'No sign-in on this port. Use npm run dev:auth for the signed-in version.'));
+        }
+      })();
     </script>
   </body>
 </html>
