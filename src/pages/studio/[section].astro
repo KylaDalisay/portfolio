@@ -1,4 +1,3 @@
-
 ---
 import StudioLayout from '../../layouts/StudioLayout.astro';
 import PageHeader from '../../components/studio/PageHeader.astro';
@@ -17,12 +16,13 @@ interface Props {
 }
 const { item } = Astro.props;
 
-const isSections = item.id === 'sections';
-const isMedia = item.id === 'media';
-const isAdmins = item.id === 'admins';
+// Screens that have their own script.
+const APPS: Record<string, string> = { admins: 'admins-app', sections: 'sections-app', inbox: 'inbox-app' };
+const appId = APPS[item.id];
 
+const isMedia = item.id === 'media';
 let clientConfig: object | null = null;
-if (!isSections && !isAdmins && Object.hasOwn(configs, item.id)) {
+if (!appId && Object.hasOwn(configs, item.id)) {
   const { schema: _schema, ...rest } = configs[item.id];
   clientConfig = rest;
 }
@@ -30,10 +30,8 @@ const isEditor = clientConfig !== null || isMedia;
 ---
 
 <StudioLayout title={item.label}>
-  {isAdmins ? (
-    <div id="admins-app"><StateBox variant="loading" message="Loading…" /></div>
-  ) : isSections ? (
-    <div id="sections-app"><StateBox variant="loading" message="Loading…" /></div>
+  {appId ? (
+    <div id={appId}><StateBox variant="loading" message="Loading…" /></div>
   ) : isEditor ? (
     <div
       id="app"
@@ -58,5 +56,6 @@ const isEditor = clientConfig !== null || isMedia;
     import '../../scripts/studio-editor';
     import '../../scripts/studio-sections';
     import '../../scripts/studio-admins';
+    import '../../scripts/studio-inbox';
   </script>
 </StudioLayout>

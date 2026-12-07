@@ -8,13 +8,14 @@ interface Props {
   value?: number | null;
   hint?: string;
   href?: string;
-  pending?: string; // shown instead of a number when the data source isn't connected yet
+  pending?: string;
+  statId?: string;
 }
-const { label, icon, value = null, hint, href, pending } = Astro.props;
+const { label, icon, value = null, hint, href, pending, statId } = Astro.props;
 const Tag = href ? 'a' : 'div';
 ---
 
-<Tag class="card stat" href={href}>
+<Tag class="card stat" href={href} data-stat={statId}>
   <div class="stat-top">
     <span>{label}</span>
     <span class="stat-ico"><Icon name={icon} size={18} /></span>

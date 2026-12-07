@@ -1,3 +1,4 @@
+
 ---
 import StudioLayout from '../../layouts/StudioLayout.astro';
 import StatCard from '../../components/studio/StatCard.astro';
@@ -31,11 +32,13 @@ const quick = [
     <StatCard label="Projects" icon="code" value={s.projects.total} hint={`${s.projects.published} published`} href="/studio/projects" />
     <StatCard label="Experience entries" icon="briefcase" value={s.experience.total} hint={`${s.experience.published} published`} href="/studio/experience" />
     <StatCard label="Certificates" icon="award" value={s.certificates.total} hint={`${s.certificates.published} published`} href="/studio/certificates" />
-    <StatCard label="Website sections" icon="layers" value={s.sections.total} hint={`${s.sections.published} published`} href="/studio/sections" />    <StatCard label="Published content" icon="rocket" value={s.published} hint="Projects, experience, certificates" />
+    <StatCard label="Website sections" icon="layers" value={s.sections.total} hint={`${s.sections.published} published`} href="/studio/sections" />
+    <StatCard label="Published content" icon="rocket" value={s.published} hint="Projects, experience, certificates" />
     <StatCard label="Draft content" icon="file" value={s.drafts} hint={`${s.review} more ready for review`} />
-    <StatCard label="Contact button clicks" icon="mail" pending="Not connected yet" />
-    <StatCard label="Contact form submissions" icon="inbox" pending="Not connected yet" />
-    <StatCard label="Unread messages" icon="inbox" pending="Not connected yet" />
+
+    <StatCard label="Contact button clicks" icon="mail" pending="Not connected yet" statId="clicks" />
+    <StatCard label="Contact form submissions" icon="inbox" pending="Not connected yet" statId="submissions" />
+    <StatCard label="Unread messages" icon="inbox" pending="Not connected yet" statId="unread" href="/studio/inbox" />
   </section>
 
   <div class="two">
@@ -57,4 +60,8 @@ const quick = [
       />
     </section>
   </div>
+
+  <script>
+    import '../../scripts/studio-overview';
+  </script>
 </StudioLayout>

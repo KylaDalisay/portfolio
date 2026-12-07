@@ -15,6 +15,10 @@ export interface Env {
   GITHUB_CLIENT_ID: string;
   GITHUB_CLIENT_SECRET: string;
   OWNER_GITHUB_LOGIN: string;
+  RATE_LIMIT_SALT?: string;
+  RESEND_API_KEY?: string;
+  NOTIFY_TO?: string;
+  NOTIFY_FROM?: string;
 }
 
 export interface Ctx {

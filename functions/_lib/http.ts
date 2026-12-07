@@ -45,3 +45,19 @@ export function checkSameOrigin(request: Request): Response | null {
   }
   return null;
 }
+
+/** For public forms: the request must come from our own pages. */
+export function checkOrigin(request: Request): Response | null {
+  let originHost = '';
+  try { originHost = new URL(request.headers.get('Origin') ?? '').host; } catch {}
+  return originHost === new URL(request.url).host ? null : json({ error: 'Blocked.' }, 403);
+}
+
+/** Reads a small JSON body. Returns null if it is too big or not valid JSON. */
+export async function readJsonLimited(request: Request, maxBytes: number): Promise<any | null> {
+  const declared = Number(request.headers.get('Content-Length') ?? 0);
+  if (declared > maxBytes) return null;
+  const text = await request.text();
+  if (text.length > maxBytes) return null;
+  try { return JSON.parse(text); } catch { return null; }
+}
