@@ -290,3 +290,17 @@ html[data-role='editor'] [data-act='delete'] { display: none; }
 .link-btn:hover { color: var(--primary); text-decoration: underline; }
 .msg-detail { display: grid; gap: 1.25rem; }
 .msg-body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; padding: 1rem; border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--border); }
+
+/* ===== Phase 9: analytics and activity ===== */
+.chart svg { width: 100%; height: auto; display: block; }
+.ax-bar { fill: var(--primary); }
+.ax text { fill: var(--muted); font-size: 11px; }
+.ax line { stroke: var(--border); }
+details.data summary { cursor: pointer; color: var(--primary); font-weight: 600; margin-top: 0.5rem; }
+.hbar { display: grid; grid-template-columns: 9rem 1fr auto; gap: 0.75rem; align-items: center; margin-bottom: 0.6rem; font-size: 0.9rem; }
+.hbar .track { height: 10px; border-radius: 999px; background: var(--primary-soft); overflow: hidden; }
+.hbar .fill { height: 100%; background: var(--primary); border-radius: 999px; }
+.note-box { padding: 1rem 1.25rem; border-radius: var(--radius-sm); background: var(--sky-soft); line-height: 1.6; }
+.activity-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+.activity-list li { display: grid; font-size: 0.9rem; }
+.activity-list .when { color: var(--muted); font-size: 0.8rem; }

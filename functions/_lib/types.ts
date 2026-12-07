@@ -4,7 +4,7 @@ export interface D1Stmt {
   bind(...values: unknown[]): D1Stmt;
   first<T = any>(): Promise<T | null>;
   all<T = any>(): Promise<{ results: T[] }>;
-  run(): Promise<unknown>;
+  run(): Promise<{ meta?: { changes?: number } }>;
 }
 export interface D1 {
   prepare(sql: string): D1Stmt;

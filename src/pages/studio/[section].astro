@@ -1,3 +1,4 @@
+
 ---
 import StudioLayout from '../../layouts/StudioLayout.astro';
 import PageHeader from '../../components/studio/PageHeader.astro';
@@ -17,7 +18,13 @@ interface Props {
 const { item } = Astro.props;
 
 // Screens that have their own script.
-const APPS: Record<string, string> = { admins: 'admins-app', sections: 'sections-app', inbox: 'inbox-app' };
+const APPS: Record<string, string> = {
+  admins: 'admins-app',
+  sections: 'sections-app',
+  inbox: 'inbox-app',
+  analytics: 'analytics-app',
+  activity: 'activity-app',
+};
 const appId = APPS[item.id];
 
 const isMedia = item.id === 'media';
@@ -57,5 +64,7 @@ const isEditor = clientConfig !== null || isMedia;
     import '../../scripts/studio-sections';
     import '../../scripts/studio-admins';
     import '../../scripts/studio-inbox';
+    import '../../scripts/studio-analytics';
+    import '../../scripts/studio-activity';
   </script>
 </StudioLayout>

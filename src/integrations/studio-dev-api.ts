@@ -1,3 +1,4 @@
+
 import type { AstroIntegration } from 'astro';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { promises as fs } from 'node:fs';
@@ -49,9 +50,10 @@ function guard(req: IncomingMessage) {
     throw new HttpError(403, 'Editing only works on localhost.');
   }
   if ((req.method ?? 'GET') !== 'GET') {
-    let sameOrigin = false;
-    try { sameOrigin = new URL(String(req.headers.origin ?? '')).host === host; } catch {}
-    if (!sameOrigin || req.headers['x-studio'] !== '1') {
+    let originHost = '';
+    try { originHost = new URL(String(req.headers.origin ?? '')).host; } catch {}
+    const allowed = [host, 'localhost:8788', '127.0.0.1:8788'];
+    if (!allowed.includes(originHost) || req.headers['x-studio'] !== '1') {
       throw new HttpError(403, 'Blocked: this request did not come from the Studio page.');
     }
     if (!String(req.headers['content-type'] ?? '').startsWith('application/json')) {
@@ -145,7 +147,13 @@ async function readAll(cfg: CollectionConfig): Promise<Item[]> {
   return items.map((i) => ({ ...i, valid: i.valid === false ? false : cfg.schema.safeParse(i.data).success }));
 }
 
-async function write(cfg: CollectionConfig, id: string | null, input: Json, create: boolean) {
+async function write(
+  cfg: CollectionConfig,
+  id: string | null,
+  input: Json,
+  create: boolean,
+  canPublish = true
+) {
   const parsed = cfg.schema.safeParse(stripEmpty(input.data ?? {}));
   if (!parsed.success) {
     throw new HttpError(422, 'Please fix the highlighted fields.',
@@ -180,14 +188,25 @@ async function write(cfg: CollectionConfig, id: string | null, input: Json, crea
     const taken = new Set((await fs.readdir(dir)).map((n) => n.replace(/\.[^.]+$/, '')));
     id = uniqueId(slugify(String(data[cfg.titleKey])), taken);
   }
+
   const file = path.join(dir, `${id}.${cfg.ext}`);
-  if (!create) await fs.access(file).catch(() => { throw new HttpError(404, 'Not found.'); });
+  let previousStatus: string | undefined;
+  if (!create) {
+    await fs.access(file).catch(() => { throw new HttpError(404, 'Not found.'); });
+    previousStatus = (await readOne(cfg, file, id!)).data.status;
+  }
+
+  // Editors cannot publish, unpublish, or change an entry that is already published.
+  if (!canPublish && cfg.hasStatus && (data.status === 'published' || previousStatus === 'published')) {
+    throw new HttpError(403, 'Only an Administrator or the Owner can publish, unpublish, or edit published entries. Work on a draft instead, or ask an Administrator.');
+  }
 
   const text = cfg.ext === 'md'
     ? `---\n${YAML.stringify(data, { lineWidth: 0 }).trimEnd()}\n---\n\n${body}\n`
     : JSON.stringify(data, null, 2) + '\n';
+
   await writeAtomic(file, text);
-  return { id, data, body };
+  return { id, data, body, previousStatus };
 }
 
 async function remove(cfg: CollectionConfig, id: string) {
@@ -205,23 +224,27 @@ async function remove(cfg: CollectionConfig, id: string) {
 }
 
 async function contentRoute(cfg: CollectionConfig, method: string, id: string | undefined, req: IncomingMessage) {
+  const canPublish = req.headers['x-studio-can-publish'] !== '0';
+
   if (cfg.kind === 'single') {
     if (method === 'GET') return (await readAll(cfg))[0] ?? { id: 'profile', data: {} };
-    if (method === 'PUT') return write(cfg, 'profile', await readJson(req), false);
+    if (method === 'PUT') return write(cfg, 'profile', await readJson(req), false, canPublish);
     throw new HttpError(405, 'Method not allowed.');
   }
+
   if (!id) {
     if (method === 'GET') return readAll(cfg);
-    if (method === 'POST') return write(cfg, null, await readJson(req), true);
+    if (method === 'POST') return write(cfg, null, await readJson(req), true, canPublish);
     throw new HttpError(405, 'Method not allowed.');
   }
+
   if (!ID_RE.test(id)) throw new HttpError(400, 'Invalid id.');
   if (method === 'GET') {
     const found = (await readAll(cfg)).find((i) => i.id === id);
     if (!found) throw new HttpError(404, 'Not found.');
     return found;
   }
-  if (method === 'PUT') return write(cfg, id, await readJson(req), false);
+  if (method === 'PUT') return write(cfg, id, await readJson(req), false, canPublish);
   if (method === 'DELETE') return remove(cfg, id);
   throw new HttpError(405, 'Method not allowed.');
 }
@@ -308,9 +331,9 @@ async function mediaRoute(method: string, req: IncomingMessage, url: URL) {
     await fs.unlink(path.join(MEDIA, category, name)).catch(() => { throw new HttpError(404, 'Not found.'); });
     return { ok: true };
   }
+
   throw new HttpError(405, 'Method not allowed.');
 }
-
 
 async function reorderSections(req: IncomingMessage) {
   const { ids } = await readJson(req);
@@ -355,7 +378,6 @@ async function reorderSections(req: IncomingMessage) {
   return { ok: true };
 }
 
-
 // ---------- Router ----------
 async function handle(req: IncomingMessage, res: ServerResponse) {
   try {
@@ -367,8 +389,8 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
     if (parts.length === 0 || parts[0] === 'ping') return send(res, 200, { ok: true });
     if (parts[0] === 'media') return send(res, 200, await mediaRoute(method, req, url));
     if (parts[0] === 'sections' && parts[1] === 'reorder' && method === 'POST') {
-  return send(res, 200, await reorderSections(req));
-}
+      return send(res, 200, await reorderSections(req));
+    }
     if (!Object.hasOwn(configs, parts[0])) throw new HttpError(404, 'Unknown collection.');
     send(res, 200, await contentRoute(configs[parts[0]], method, parts[1], req));
   } catch (err) {

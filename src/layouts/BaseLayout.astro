@@ -1,4 +1,3 @@
-
 ---
 import '@fontsource-variable/plus-jakarta-sans';
 import '../styles/global.css';
@@ -10,11 +9,13 @@ import '../styles/sections.css';
 interface Props {
   title: string;
   description?: string;
+  track?: boolean;
 }
 
 const {
   title,
   description = 'Computer Engineering student exploring AI, cloud, networking, and IT systems.',
+  track = true,
 } = Astro.props;
 
 const profile = await getProfile();
@@ -33,7 +34,10 @@ const fullTitle = title === 'Home' ? 'My Portfolio' : `${title} | My Portfolio`;
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-       <script is:inline>
+
+    {!track && <meta name="pv" content="off" />}
+
+    <script is:inline>
       document.documentElement.classList.add('js');
       try {
         var t = localStorage.getItem('theme');
@@ -74,9 +78,10 @@ const fullTitle = title === 'Home' ? 'My Portfolio' : `${title} | My Portfolio`;
         items.forEach((el) => observer.observe(el));
       }
     </script>
-        <script>
+
+    <script>
       import '../scripts/track-contact';
+      import '../scripts/track-pageview';
     </script>
   </body>
 </html>
-\
