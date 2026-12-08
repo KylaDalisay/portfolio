@@ -1,0 +1,15 @@
+{
+  "title": "CMS JSON Test",
+  "description": "Testing JSON file creation",
+  "template": "text-image",
+  "layout": "text",
+  "columns": 3,
+  "align": "left",
+  "imageSide": "right",
+  "background": "default",
+  "accent": "primary",
+  "ownPage": false,
+  "order": 0,
+  "visible": false,
+  "status": "draft"
+}
