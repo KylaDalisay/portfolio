@@ -1,196 +1,196 @@
----
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
-import { getProfile } from '../lib/content';
+  ---
+  import BaseLayout from '../layouts/BaseLayout.astro';
+  import Icon from '../components/Icon.astro';
+  import { getProfile } from '../lib/content';
 
-const profile = await getProfile();
----
+  const profile = await getProfile();
+  ---
 
-<BaseLayout title="Contact" description={`Get in touch with ${profile.name}.`}>
-  <div class="container">
-    <header class="page-hero">
-      <p class="eyebrow">Contact</p>
-      <h1>Let's connect</h1>
-      <p class="lead">Questions, opportunities, or just saying hi? I'd love to hear from you.</p>
-      <a class="btn btn-primary" href={`mailto:${profile.email}`} data-track="email_button">
-        <Icon name="mail" size={18} /> Email me
-      </a>
-    </header>
+  <BaseLayout title="Contact" description={`Get in touch with ${profile.name}.`}>
+    <div class="container">
+      <header class="page-hero">
+        <p class="eyebrow">Contact</p>
+        <h1>Let's connect</h1>
+        <p class="lead">Questions, opportunities, or just saying hi? I'd love to hear from you.</p>
+        <a class="btn btn-primary" href={`mailto:${profile.email}`} data-track="email_button">
+          <Icon name="mail" size={18} /> Email me
+        </a>
+      </header>
 
-    <div class="layout section">
-      <div class="stack reveal">
-        <a class="card contact-link" href={`mailto:${profile.email}`} data-track="email">
-          <Icon name="mail" /> <span>{profile.email}</span>
-        </a>
-        <a class="card contact-link" href={profile.linkedin} data-track="linkedin">
-          <Icon name="linkedin" /> <span>LinkedIn</span>
-        </a>
-        <a class="card contact-link" href={profile.github} data-track="github">
-          <Icon name="github" /> <span>GitHub</span>
-        </a>
-        {profile.otherLinks.map((l) => (
-          <a class="card contact-link" href={l.url} data-track="other">
-            <Icon name="external" /> <span>{l.label}</span>
+      <div class="layout section">
+        <div class="stack reveal">
+          <a class="card contact-link" href={`mailto:${profile.email}`} data-track="email">
+            <Icon name="mail" /> <span>{profile.email}</span>
           </a>
-        ))}
-      </div>
+          <a class="card contact-link" href={profile.linkedin} data-track="linkedin">
+            <Icon name="linkedin" /> <span>LinkedIn</span>
+          </a>
+          <a class="card contact-link" href={profile.github} data-track="github">
+            <Icon name="github" /> <span>GitHub</span>
+          </a>
+          {profile.otherLinks.map((l) => (
+            <a class="card contact-link" href={l.url} data-track="other">
+              <Icon name="external" /> <span>{l.label}</span>
+            </a>
+          ))}
+        </div>
 
-      <div>
-        <form id="contact-form" class="card reveal" novalidate data-fallback={profile.email}>
-          <h2>Send a message</h2>
+        <div>
+          <form id="contact-form" class="card reveal" novalidate data-fallback={profile.email}>
+            <h2>Send a message</h2>
 
-          <label for="name">Name</label>
-          <input id="name" name="name" type="text" required maxlength="100" autocomplete="name" aria-describedby="name-err" />
-          <p class="err" id="name-err"></p>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" required maxlength="100" autocomplete="name" aria-describedby="name-err" />
+            <p class="err" id="name-err"></p>
 
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" required maxlength="200" autocomplete="email" aria-describedby="email-err" />
-          <p class="err" id="email-err"></p>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required maxlength="200" autocomplete="email" aria-describedby="email-err" />
+            <p class="err" id="email-err"></p>
 
-          <label for="subject">Subject</label>
-          <input id="subject" name="subject" type="text" required maxlength="150" aria-describedby="subject-err" />
-          <p class="err" id="subject-err"></p>
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" type="text" required maxlength="150" aria-describedby="subject-err" />
+            <p class="err" id="subject-err"></p>
 
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="5" required maxlength="2000" aria-describedby="message-err"></textarea>
-          <p class="err" id="message-err"></p>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required maxlength="2000" aria-describedby="message-err"></textarea>
+            <p class="err" id="message-err"></p>
 
-          <div class="hp" aria-hidden="true">
-            <label for="website">Leave this field empty</label>
-            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            <div class="hp" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <button class="btn btn-primary" type="submit" id="send-btn">Send message</button>
+            <p id="form-status" role="status" aria-live="polite"></p>
+            <p class="privacy">Your message is stored so I can reply to you, and it isn't used for anything else.</p>
+          </form>
+
+          <div id="form-success" class="card" hidden tabindex="-1">
+            <h2>Thank you!</h2>
+            <p>Your message has been received.</p>
           </div>
-
-          <button class="btn btn-primary" type="submit" id="send-btn">Send message</button>
-          <p id="form-status" role="status" aria-live="polite"></p>
-          <p class="privacy">Your message is stored so I can reply to you, and it isn't used for anything else.</p>
-        </form>
-
-        <div id="form-success" class="card" hidden tabindex="-1">
-          <h2>Thank you!</h2>
-          <p>Your message has been received.</p>
         </div>
       </div>
     </div>
-  </div>
-</BaseLayout>
+  </BaseLayout>
 
-<style>
-  .layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem; align-items: start; }
-  .contact-link { display: flex; align-items: center; gap: 0.9rem; color: var(--text); font-weight: 600; text-decoration: none; }
-  .contact-link :global(svg) { color: var(--primary); }
-  .page-hero .btn { margin-top: 0.5rem; }
+  <style>
+    .layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem; align-items: start; }
+    .contact-link { display: flex; align-items: center; gap: 0.9rem; color: var(--text); font-weight: 600; text-decoration: none; }
+    .contact-link :global(svg) { color: var(--primary); }
+    .page-hero .btn { margin-top: 0.5rem; }
 
-  form h2 { margin-bottom: 1rem; }
-  label { display: block; font-weight: 600; margin: 1rem 0 0.35rem; }
-  input, textarea {
-    width: 100%;
-    padding: 0.75rem 1rem;
-    border-radius: var(--radius-sm);
-    border: 1.5px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-    font: inherit;
-    transition: border-color var(--fast), box-shadow var(--fast);
-  }
-  input:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-soft); }
-  input[aria-invalid='true'], textarea[aria-invalid='true'] { border-color: #d6336c; }
-  .err { margin: 0.3rem 0 0; min-height: 0; font-size: 0.85rem; font-weight: 600; color: #d6336c; }
-  .err:empty { display: none; }
-  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  form .btn { margin-top: 1.5rem; }
-  form .btn[disabled] { opacity: 0.6; cursor: wait; }
-  #form-status { margin: 1rem 0 0; font-weight: 600; color: var(--muted); }
-  #form-status.error { color: #d6336c; }
-  .privacy { margin: 1rem 0 0; font-size: 0.85rem; color: var(--muted); }
-
-  @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
-</style>
-
-<script>
-  const form = document.querySelector<HTMLFormElement>('#contact-form')!;
-  const status = document.querySelector<HTMLElement>('#form-status')!;
-  const button = document.querySelector<HTMLButtonElement>('#send-btn')!;
-  const success = document.querySelector<HTMLElement>('#form-success')!;
-  const fallbackEmail = form.dataset.fallback ?? '';
-  const openedAt = Date.now();
-  const names = ['name', 'email', 'subject', 'message'] as const;
-
-  function showFieldError(name: string, message: string) {
-    const input = form.elements.namedItem(name) as HTMLInputElement;
-    document.getElementById(`${name}-err`)!.textContent = message;
-    input.setAttribute('aria-invalid', 'true');
-  }
-
-  function clearErrors() {
-    status.textContent = '';
-    status.className = '';
-    for (const n of names) {
-      document.getElementById(`${n}-err`)!.textContent = '';
-      (form.elements.namedItem(n) as HTMLElement).removeAttribute('aria-invalid');
+    form h2 { margin-bottom: 1rem; }
+    label { display: block; font-weight: 600; margin: 1rem 0 0.35rem; }
+    input, textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      transition: border-color var(--fast), box-shadow var(--fast);
     }
-  }
+    input:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-soft); }
+    input[aria-invalid='true'], textarea[aria-invalid='true'] { border-color: #d6336c; }
+    .err { margin: 0.3rem 0 0; min-height: 0; font-size: 0.85rem; font-weight: 600; color: #d6336c; }
+    .err:empty { display: none; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    form .btn { margin-top: 1.5rem; }
+    form .btn[disabled] { opacity: 0.6; cursor: wait; }
+    #form-status { margin: 1rem 0 0; font-weight: 600; color: var(--muted); }
+    #form-status.error { color: #d6336c; }
+    .privacy { margin: 1rem 0 0; font-size: 0.85rem; color: var(--muted); }
 
-  function failMessage(text: string) {
-    status.className = 'error';
-    status.textContent = `${text} `;
-    if (fallbackEmail) {
-      const link = document.createElement('a');
-      link.href = `mailto:${fallbackEmail}`;
-      link.textContent = `Email me at ${fallbackEmail}`;
-      link.dataset.track = 'email';
-      status.append(link, '.');
+    @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+
+  <script>
+    const form = document.querySelector<HTMLFormElement>('#contact-form')!;
+    const status = document.querySelector<HTMLElement>('#form-status')!;
+    const button = document.querySelector<HTMLButtonElement>('#send-btn')!;
+    const success = document.querySelector<HTMLElement>('#form-success')!;
+    const fallbackEmail = form.dataset.fallback ?? '';
+    const openedAt = Date.now();
+    const names = ['name', 'email', 'subject', 'message'] as const;
+
+    function showFieldError(name: string, message: string) {
+      const input = form.elements.namedItem(name) as HTMLInputElement;
+      document.getElementById(`${name}-err`)!.textContent = message;
+      input.setAttribute('aria-invalid', 'true');
     }
-  }
 
-  function focusFirstInvalid() {
-    form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
-  }
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    clearErrors();
-
-    const value = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim();
-    let invalid = false;
-    if (!value('name')) { showFieldError('name', 'Please enter your name.'); invalid = true; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value('email'))) { showFieldError('email', 'Please enter a valid email address.'); invalid = true; }
-    if (!value('subject')) { showFieldError('subject', 'Please enter a subject.'); invalid = true; }
-    if (value('message').length < 10) { showFieldError('message', 'Please write at least 10 characters.'); invalid = true; }
-    if (invalid) { focusFirstInvalid(); return; }
-
-    button.disabled = true;
-    button.textContent = 'Sending…';
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: value('name'), email: value('email'), subject: value('subject'), message: value('message'),
-          website: value('website'), elapsed: Date.now() - openedAt,
-        }),
-      });
-      const data = await res.json().catch(() => null);
-
-      if (res.status === 201 && data?.ok) {
-        form.hidden = true;
-        success.hidden = false;
-        success.focus();
-        return;
+    function clearErrors() {
+      status.textContent = '';
+      status.className = '';
+      for (const n of names) {
+        document.getElementById(`${n}-err`)!.textContent = '';
+        (form.elements.namedItem(n) as HTMLElement).removeAttribute('aria-invalid');
       }
-      if (res.status === 422 && data?.fields) {
-        for (const [name, message] of Object.entries<string>(data.fields)) showFieldError(name, message);
-        focusFirstInvalid();
-      } else if (res.status === 429) {
-        failMessage('Too many messages from this connection. Please try again later.');
-      } else if (res.status === 400 && data?.error) {
-        failMessage(data.error);
-      } else {
+    }
+
+    function failMessage(text: string) {
+      status.className = 'error';
+      status.textContent = `${text} `;
+      if (fallbackEmail) {
+        const link = document.createElement('a');
+        link.href = `mailto:${fallbackEmail}`;
+        link.textContent = `Email me at ${fallbackEmail}`;
+        link.dataset.track = 'email';
+        status.append(link, '.');
+      }
+    }
+
+    function focusFirstInvalid() {
+      form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearErrors();
+
+      const value = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim();
+      let invalid = false;
+      if (!value('name')) { showFieldError('name', 'Please enter your name.'); invalid = true; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value('email'))) { showFieldError('email', 'Please enter a valid email address.'); invalid = true; }
+      if (!value('subject')) { showFieldError('subject', 'Please enter a subject.'); invalid = true; }
+      if (value('message').length < 10) { showFieldError('message', 'Please write at least 10 characters.'); invalid = true; }
+      if (invalid) { focusFirstInvalid(); return; }
+
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: value('name'), email: value('email'), subject: value('subject'), message: value('message'),
+            website: value('website'), elapsed: Date.now() - openedAt,
+          }),
+        });
+        const data = await res.json().catch(() => null);
+
+        if (res.status === 201 && data?.ok) {
+          form.hidden = true;
+          success.hidden = false;
+          success.focus();
+          return;
+        }
+        if (res.status === 422 && data?.fields) {
+          for (const [name, message] of Object.entries<string>(data.fields)) showFieldError(name, message);
+          focusFirstInvalid();
+        } else if (res.status === 429) {
+          failMessage('Too many messages from this connection. Please try again later.');
+        } else if (res.status === 400 && data?.error) {
+          failMessage(data.error);
+        } else {
+          failMessage('Your message could not be sent right now.');
+        }
+      } catch {
         failMessage('Your message could not be sent right now.');
       }
-    } catch {
-      failMessage('Your message could not be sent right now.');
-    }
-    button.disabled = false;
-    button.textContent = 'Send message';
-  });
-</script>
+      button.disabled = false;
+      button.textContent = 'Send message';
+    });
+  </script>

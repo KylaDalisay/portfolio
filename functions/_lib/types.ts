@@ -1,3 +1,4 @@
+
 export type Role = 'owner' | 'admin' | 'editor' | 'viewer';
 
 export interface D1Stmt {
@@ -6,6 +7,7 @@ export interface D1Stmt {
   all<T = any>(): Promise<{ results: T[] }>;
   run(): Promise<{ meta?: { changes?: number } }>;
 }
+
 export interface D1 {
   prepare(sql: string): D1Stmt;
 }
@@ -19,6 +21,7 @@ export interface Env {
   RESEND_API_KEY?: string;
   NOTIFY_TO?: string;
   NOTIFY_FROM?: string;
+  PAGES_CMS_URL?: string;
 }
 
 export interface Ctx {

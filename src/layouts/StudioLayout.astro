@@ -1,3 +1,4 @@
+
 ---
 import '@fontsource-variable/plus-jakarta-sans';
 import '../styles/global.css';
@@ -25,7 +26,7 @@ const groups = navGroups.map((g) => ({ ...g, items: navItems.filter((i) => i.gro
     <meta name="robots" content="noindex, nofollow" />
     <title>{title} | Portfolio Studio</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <script is:inline>
+    <script is:inline>
       try {
         var t = localStorage.getItem('theme');
         if (t !== 'light' && t !== 'dark') {
@@ -89,10 +90,21 @@ const groups = navGroups.map((g) => ({ ...g, items: navItems.filter((i) => i.gro
           <div class="right">
             <div id="whoami" class="whoami"></div>
             <ThemeToggle />
-            <a class="btn btn-ghost sm" href="/" target="_blank" rel="noopener"><Icon name="eye" size={16} /> Preview site</a>
-            <button class="btn btn-ghost sm" type="button" disabled title="Available after Phase 10">Advanced Content Editor</button>
+            <a class="btn btn-ghost sm" href="/" target="_blank" rel="noopener">
+              <Icon name="eye" size={16} /> Preview site
+            </a>
+            <button
+              id="adv-editor"
+              class="btn btn-ghost sm"
+              type="button"
+              disabled
+              title="Needs sign-in and PAGES_CMS_URL (see Phase 10)"
+            >
+              Advanced Content Editor
+            </button>
           </div>
         </header>
+
         <main id="main" class="content">
           <slot />
         </main>
@@ -137,10 +149,12 @@ const groups = navGroups.map((g) => ({ ...g, items: navItems.filter((i) => i.gro
           localStorage.setItem('studio-sidebar', root.dataset.sb);
         } catch (e) {}
       });
-            // Who is signed in. Only exists through `npm run dev:auth` or when deployed.
+
+      // Who is signed in. Only exists through `npm run dev:auth` or when deployed.
       (async () => {
         const slot = document.getElementById('whoami');
         if (!slot) return;
+
         const badge = (text: string, title = '') => {
           const el = document.createElement('span');
           el.className = 'role-badge';
@@ -148,29 +162,83 @@ const groups = navGroups.map((g) => ({ ...g, items: navItems.filter((i) => i.gro
           el.title = title;
           return el;
         };
+
         try {
-          const res = await fetch('/api/me', { headers: { 'X-Studio': '1' } });
+          const res = await fetch('/api/me', {
+            headers: { 'X-Studio': '1' },
+          });
+
           if (!res.ok) throw new Error('no session');
+
           const me = await res.json();
           document.documentElement.dataset.role = me.role;
+
+          // Show the Advanced Content Editor only to users with publishing permission.
+          const advancedEditor = document.getElementById('adv-editor');
+
+          if (me.permissions?.includes('content.publish')) {
+            try {
+              const configRes = await fetch('/api/config', {
+                headers: { 'X-Studio': '1' },
+              });
+
+              if (configRes.ok) {
+                const config = await configRes.json();
+
+                if (config.pagesCmsUrl && advancedEditor) {
+                  const link = document.createElement('a');
+                  link.id = 'adv-editor';
+                  link.className = 'btn btn-ghost sm';
+                  link.href = config.pagesCmsUrl;
+                  link.target = '_blank';
+                  link.rel = 'noopener noreferrer';
+                  link.textContent = 'Open Advanced Content Editor';
+                  advancedEditor.replaceWith(link);
+                }
+              }
+            } catch (error) {
+              console.error('Could not load Pages CMS configuration:', error);
+            }
+          } else {
+            advancedEditor?.remove();
+          }
+
           if (me.avatar) {
             const img = document.createElement('img');
-            img.src = me.avatar; img.alt = ''; img.width = 28; img.height = 28;
+            img.src = me.avatar;
+            img.alt = '';
+            img.width = 28;
+            img.height = 28;
             slot.append(img);
           }
+
           const name = document.createElement('span');
           name.textContent = me.name || me.login;
+
           const out = document.createElement('button');
           out.type = 'button';
           out.className = 'btn btn-ghost sm';
           out.textContent = 'Sign out';
+
           out.addEventListener('click', async () => {
-            await fetch('/api/auth/logout', { method: 'POST', headers: { 'X-Studio': '1' } });
+            await fetch('/api/auth/logout', {
+              method: 'POST',
+              headers: { 'X-Studio': '1' },
+            });
             location.href = '/studio/login';
           });
-          slot.append(name, badge(({ owner: 'Owner', admin: 'Administrator', editor: 'Editor', viewer: 'Viewer' } as Record<string, string>)[me.role] ?? me.role), out);
+
+          slot.append(
+            name,
+            badge(
+              ({ owner: 'Owner', admin: 'Administrator', editor: 'Editor', viewer: 'Viewer' } as Record<string, string>)[me.role] ?? me.role
+            ),
+            out
+          );
         } catch {
-          slot.append(badge('Local mode', 'No sign-in on this port. Use npm run dev:auth for the signed-in version.'));
+          slot.append(
+            badge('Local mode', 'No sign-in on this port. Use npm run dev:auth for the signed-in version.')
+          );
         }
       })();
     </script>

@@ -106,7 +106,7 @@ export const configs: Record<string, CollectionConfig> = {
     ],
   },
   skills: {
-    label: 'Skill', plural: 'Skills & Tools', kind: 'array', file: 'skills.json',
+    label: 'Skill', plural: 'Skills & Tools', kind: 'dir', dir: 'skills', ext: 'json',
     titleKey: 'name', metaKey: 'category', hasStatus: false,
     schema: skillSchema,
     fields: [

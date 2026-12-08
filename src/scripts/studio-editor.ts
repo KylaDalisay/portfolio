@@ -3,7 +3,13 @@
 
 interface Field { key: string; label: string; type: string; required?: boolean; options?: string[]; help?: string; placeholder?: string; fields?: Field[] }
 interface Cfg { label: string; plural: string; kind: 'dir' | 'array' | 'single'; titleKey: string; metaKey: string; hasStatus: boolean; hasBody?: boolean; fields: Field[] }
-interface Item { id: string; data: Record<string, any>; body?: string; valid?: boolean }
+interface Item {
+  id: string;
+  data: Record<string, any>;
+  body?: string;
+  valid?: boolean;
+  etag?: string;
+}
 interface MediaItem { category: string; name: string; path: string; size: number; type: 'image' | 'file' }
 
 const LABELS: Record<string, string> = { published: 'Published', review: 'Ready for review', draft: 'Draft', visible: 'Visible', hidden: 'Hidden' };
@@ -193,7 +199,7 @@ function contentApp(app: HTMLElement, section: string, cfg: Cfg) {
     const data = item?.data ?? { status: 'draft', visible: true };
     app.innerHTML = `
       <div class="page-head"><div><h2>${single ? 'Edit your profile' : `${item ? 'Edit' : 'New'} ${esc(cfg.label.toLowerCase())}`}</h2><p>Fields marked * are required.</p></div></div>
-      <form class="card form" data-id="${esc(item?.id ?? '')}">
+      <form class="card form" data-id="${esc(item?.id ?? '')}" data-etag="${esc(item?.etag ?? '')}">
         <div class="error-summary" hidden tabindex="-1" role="alert"></div>
         ${cfg.fields.map((f) => fieldHtml(f, data[f.key])).join('')}
         ${cfg.hasBody ? fieldHtml({ key: '__body', label: 'Full description (Markdown)', type: 'textarea', help: 'Shown on the project’s detail page. Plain text and Markdown formatting are fine.' }, item?.body ?? '') : ''}
@@ -283,8 +289,7 @@ function contentApp(app: HTMLElement, section: string, cfg: Cfg) {
     button.disabled = true;
     button.textContent = 'Saving…';
     const id = form.dataset.id;
-    const payload = { data: collect(form), body: cfg.hasBody ? (form.elements.namedItem('__body') as HTMLTextAreaElement).value : undefined };
-    try {
+    const payload = {data: collect(form), body: cfg.hasBody ? (form.elements.namedItem('__body') as HTMLTextAreaElement).value : undefined, etag: form.dataset.etag || undefined,};    try {
       if (single) await api(`/${section}`, { method: 'PUT', json: payload });
       else if (id) await api(`/${section}/${id}`, { method: 'PUT', json: payload });
       else await api(`/${section}`, { method: 'POST', json: payload });

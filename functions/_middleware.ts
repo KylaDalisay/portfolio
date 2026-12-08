@@ -1,5 +1,6 @@
-import type { Ctx } from './_lib/types';
+import type { Ctx, User } from './_lib/types';
 import { getUser } from './_lib/auth';
+import { logActivity } from './_lib/activity';
 import { can, type Permission } from './_lib/permissions';
 import { checkSameOrigin, json, normalizePath, redirect } from './_lib/http';
 
@@ -32,6 +33,58 @@ const forbiddenPage = () =>
     { status: 403, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } }
   );
 
+const COLLECTIONS = ['projects', 'experience', 'certificates', 'skills', 'profile', 'sections'];
+// Values that come from a request are trimmed to safe characters before they reach the log.
+const safe = (s: unknown) => String(s ?? '').replace(/[^A-Za-z0-9._/ -]/g, '').slice(0, 120);
+
+/** Writes an Activity History entry for a change that just succeeded. */
+async function recordActivity(ctx: Ctx, user: User, method: string, path: string, url: URL, payload: any, res: Response) {
+  try {
+    const actor = { id: user.id, login: user.github_login };
+    const parts = path.replace('/__studio/api/', '').split('/').filter(Boolean);
+    const area = parts[0];
+
+    if (area === 'media') {
+      if (method === 'POST') {
+        const d: any = await res.clone().json().catch(() => null);
+        if (d?.name) await logActivity(ctx.env, actor, 'media.uploaded', `${safe(d.category)}/${safe(d.name)}`);
+      } else if (method === 'PATCH') {
+        await logActivity(ctx.env, actor, 'media.renamed', `${safe(payload?.category)}/${safe(payload?.name)}`, `to ${safe(payload?.newName)}`);
+      } else if (method === 'DELETE') {
+        await logActivity(ctx.env, actor, 'media.deleted', `${safe(url.searchParams.get('category'))}/${safe(url.searchParams.get('name'))}`);
+      }
+      return;
+    }
+    if (area === 'sections' && parts[1] === 'reorder') {
+      await logActivity(ctx.env, actor, 'sections.reordered');
+      return;
+    }
+    if (!COLLECTIONS.includes(area)) return;
+
+    const created: any = method === 'POST' ? await res.clone().json().catch(() => null) : null;
+    const id = safe(method === 'POST' ? created?.id : (parts[1] ?? 'profile'));
+    const target = `${area}/${id}`;
+    const next = payload?.data?.status;
+
+    if (method === 'DELETE') {
+      await logActivity(ctx.env, actor, `${area}.deleted`, target);
+    } else if (method === 'POST') {
+      await logActivity(ctx.env, actor, `${area}.created`, target);
+      if (next === 'published') await logActivity(ctx.env, actor, `${area}.published`, target);
+    } else if (method === 'PUT') {
+      const info: any = await res.clone().json().catch(() => null);
+      const prev = info?.previousStatus;
+      if (prev !== undefined && next !== prev && (next === 'published' || prev === 'published')) {
+        await logActivity(ctx.env, actor, next === 'published' ? `${area}.published` : `${area}.unpublished`, target, `status: ${safe(prev)} to ${safe(next)}`);
+      } else {
+        await logActivity(ctx.env, actor, `${area}.updated`, target);
+      }
+    }
+  } catch {
+    console.error('Could not write an activity entry');
+  }
+}
+
 export const onRequest = async (ctx: Ctx) => {
   const path = normalizePath(new URL(ctx.request.url).pathname);
   if (path === null) return new Response('Bad request', { status: 400 });
@@ -51,14 +104,26 @@ export const onRequest = async (ctx: Ctx) => {
     }
     const blocked = checkSameOrigin(ctx.request);
     if (blocked) return blocked;
-    // Only Administrators and the Owner may set an entry to "published".
-    if ((method === 'POST' || method === 'PUT') && !path.startsWith('/__studio/api/media')) {
-      const body = await ctx.request.clone().json().catch(() => null);
-      if (body?.data?.status === 'published' && !can(user.role, 'content.publish')) {
-        return json({ error: 'Only an Administrator or the Owner can publish. Set the status to “Ready for review” instead.' }, 403);
-      }
+
+    const isMedia = path.startsWith('/__studio/api/media');
+    let payload: any = null;
+    if (['POST', 'PUT', 'PATCH'].includes(method) && !(isMedia && method === 'POST')) {
+      payload = await ctx.request.clone().json().catch(() => null);
     }
-    return ctx.next();
+    const mayPublish = can(user.role, 'content.publish');
+    if (!isMedia && payload?.data?.status === 'published' && !mayPublish) {
+      return json({ error: 'Only an Administrator or the Owner can publish. Save it as a draft or “Ready for review” instead.' }, 403);
+    }
+
+    // Tell the saving service whether this person may publish. This header is set here, never by the browser.
+    const headers = new Headers(ctx.request.headers);
+    headers.set('X-Studio-Can-Publish', mayPublish ? '1' : '0');
+    const res = await ctx.next(new Request(ctx.request, { headers }));
+
+    if (method !== 'GET' && method !== 'HEAD' && res.ok) {
+      ctx.waitUntil(recordActivity(ctx, user, method, path, new URL(ctx.request.url), payload, res));
+    }
+    return res;
   }
 
   if (!user) return redirect('/studio/login');

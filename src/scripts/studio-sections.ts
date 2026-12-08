@@ -4,7 +4,12 @@ import { renderSection } from '../lib/section-render';
 import { TEMPLATES, BLOCK_DEFS, ICON_OPTIONS, type BlockField } from '../lib/section-templates';
 import { LAYOUTS, LAYOUT_LABELS, BACKGROUNDS, ACCENTS, BLOCK_TYPES } from '../lib/section-shared';
 
-interface Sec { id: string; data: Record<string, any>; valid?: boolean }
+interface Sec {
+  id: string;
+  data: Record<string, any>;
+  valid?: boolean;
+  etag?: string;
+}
 
 const STATUS: Record<string, string> = { draft: 'Draft', review: 'Ready for review', published: 'Published' };
 const BG_LABELS: Record<string, string> = { default: 'Default (warm white)', lavender: 'Lavender', pink: 'Soft pink', sky: 'Sky blue', white: 'White' };
@@ -61,7 +66,13 @@ async function boot(app: HTMLElement) {
 
 function init(app: HTMLElement) {
   let items: Sec[] = [];
-  let editing: { id: string | null; template: string; order: number; wasStatus: string } | null = null;
+  let editing: {
+    id: string | null;
+    template: string;
+    order: number;
+    wasStatus: string;
+    etag?: string;
+  } | null = null;
   let previewTimer = 0;
 
   const sorted = () => [...items].sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0) || a.id.localeCompare(b.id));
@@ -181,8 +192,13 @@ function init(app: HTMLElement) {
           ownPage: false, visible: true, status: 'draft', blocks: structuredClone(tpl!.blocks),
         };
     const maxOrder = Math.max(0, ...items.map((i) => i.data.order ?? 0));
-    editing = { id: item?.id ?? null, template: d.template, order: item ? (d.order ?? 0) : maxOrder + 10, wasStatus: item ? (d.status ?? 'draft') : '' };
-
+    editing = {
+      id: item?.id ?? null,
+      template: d.template,
+      order: item ? (d.order ?? 0) : maxOrder + 10,
+      wasStatus: item ? (d.status ?? 'draft') : '',
+      etag: item?.etag,
+    };
     app.innerHTML = `
       <div class="page-head"><div><h2>${item ? 'Edit' : 'New'} section</h2><p>Template: ${esc(templateLabel(d.template))}. Fields marked * are required.</p></div>
         <button class="btn btn-ghost sm" type="button" data-act="back">Back to sections</button></div>
@@ -300,7 +316,10 @@ function init(app: HTMLElement) {
         case 'toggle':
           if (item) {
             const next = item.data.visible === false;
-            await api(`/sections/${id}`, { method: 'PUT', json: { data: { ...item.data, visible: next } } });
+            await api(`/sections/${id}`, {
+              method: 'PUT',
+              json: { data: { ...item.data, visible: next }, etag: item.etag },
+            });
             toast(next ? 'Section is visible again.' : 'Section hidden from the website.');
             await refresh(); showList();
           }
@@ -368,7 +387,12 @@ function init(app: HTMLElement) {
     button.disabled = true;
     button.textContent = 'Saving…';
     try {
-      if (editing.id) await api(`/sections/${editing.id}`, { method: 'PUT', json: { data } });
+      if (editing.id) {
+        await api(`/sections/${editing.id}`, {
+          method: 'PUT',
+          json: { data, etag: editing.etag },
+        });
+}
       else await api('/sections', { method: 'POST', json: { data } });
       toast('Section saved to your local files.');
       history.replaceState(null, '', location.pathname);
