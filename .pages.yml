@@ -16,6 +16,8 @@ content:
     label: Projects
     type: collection
     path: src/content/projects
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{primary}.md"
     fields:
       - name: title
         label: Title
@@ -118,6 +120,8 @@ content:
     label: Experience
     type: collection
     path: src/content/experience
+    format: json
+    filename: "{year}-{month}-{day}-{primary}.json"
     fields:
       - name: type
         label: Type
@@ -192,6 +196,8 @@ content:
     label: Certificates
     type: collection
     path: src/content/certificates
+    format: json
+    filename: "{year}-{month}-{day}-{primary}.json"
     fields:
       - name: title
         label: Certificate title
@@ -240,6 +246,8 @@ content:
     label: Skills & Tools
     type: collection
     path: src/content/skills
+    format: json
+    filename: "{year}-{month}-{day}-{primary}.json"
     fields:
       - name: name
         label: Skill or tool name
@@ -374,6 +382,8 @@ content:
     label: Website Sections
     type: collection
     path: src/content/sections
+    format: json
+    filename: "{year}-{month}-{day}-{primary}.json"
     fields:
       - name: title
         label: Section title
