@@ -4,5 +4,5 @@ summary: A testing for the portfolio
 category: Artificial Intelligence
 startDate: "2026"
 featured: false
-status: draft
+status: published
 ---
