@@ -1,8 +1,9 @@
 // Portfolio Studio: Website Sections builder (works only while `npm run dev` is running).
-import { esc, api, toast, openDialog, confirmDialog, nice, pickMedia } from './studio-ui';
+import { esc, api, toast, openDialog, confirmDialog, nice, pickMedia, savedNote } from './studio-ui';
 import { renderSection } from '../lib/section-render';
 import { TEMPLATES, BLOCK_DEFS, ICON_OPTIONS, type BlockField } from '../lib/section-templates';
 import { LAYOUTS, LAYOUT_LABELS, BACKGROUNDS, ACCENTS, BLOCK_TYPES } from '../lib/section-shared';
+
 
 interface Sec {
   id: string;

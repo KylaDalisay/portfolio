@@ -1,5 +1,5 @@
 {
-  "name": "Kyla",
+  "name": "Kyla Dalisay",
   "title": "Computer Engineering Student",
   "tagline": "Building toward AI, computer vision, and embedded systems, and leading student tech communities along the way.",
   "intro": "I’m a fourth-year Computer Engineering student who enjoys turning ideas into working systems, from computer vision projects to student events. I also help lead a growing robotics and mechatronics student chapter.",
@@ -11,8 +11,20 @@
     }
   ],
   "careerInterests": "I’m aiming for roles in AI, IT systems, and engineering, and I’m open to remote opportunities.",
-  "strengths": ["Leadership", "Event planning", "Problem solving", "Team coordination"],
-  "interests": ["AI & Agentic AI", "Computer Vision", "Embedded Systems", "Cloud Computing", "Networking", "Student Leadership"],
+  "strengths": [
+    "Leadership",
+    "Event planning",
+    "Problem solving",
+    "Team coordination"
+  ],
+  "interests": [
+    "AI & Agentic AI",
+    "Computer Vision",
+    "Embedded Systems",
+    "Cloud Computing",
+    "Networking",
+    "Student Leadership"
+  ],
   "email": "kyladalisay25@gmail.com",
   "github": "https://github.com/KylaDalisay",
   "linkedin": "https://www.linkedin.com/in/kyla-dalisay-0150b8269/",

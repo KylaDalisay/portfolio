@@ -24,6 +24,7 @@ const APPS: Record<string, string> = {
   inbox: 'inbox-app',
   analytics: 'analytics-app',
   activity: 'activity-app',
+  publishing: 'publishing-app',
 };
 const appId = APPS[item.id];
 
@@ -66,5 +67,6 @@ const isEditor = clientConfig !== null || isMedia;
     import '../../scripts/studio-inbox';
     import '../../scripts/studio-analytics';
     import '../../scripts/studio-activity';
+    import '../../scripts/studio-publishing';
   </script>
 </StudioLayout>

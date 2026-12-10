@@ -29,3 +29,7 @@ pnpm-debug.log*
 .wrangler/
 .wrangler-test/
 _worker.bundle
+
+# Prevent private key files from being committed to Git
+*.pem
+key.b64

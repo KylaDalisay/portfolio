@@ -10,7 +10,7 @@
   "accent": "primary",
   "ownPage": false,
   "order": 10,
-  "visible": false,
+  "visible": true,
   "status": "published",
   "blocks": [
     {

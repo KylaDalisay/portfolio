@@ -7,7 +7,7 @@
     {
       "binding": "DB",
       "database_name": "portfolio-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "8b820f8e-2e49-47cd-805b-7697ed17f9c9",
       "migrations_dir": "migrations"
     }
   ]

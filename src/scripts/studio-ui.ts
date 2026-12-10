@@ -62,3 +62,11 @@ export async function pickMedia(kind: string): Promise<string | null> {
   const r = await openDialog(`<h3>Choose from media library</h3>${grid}<div class="modal-actions"><button value="" class="btn btn-ghost sm">Cancel</button></div>`, true);
   return r.value || null;
 }
+
+/** What to tell the person after a save. Only claims what actually happened. */
+export function savedNote(res: any, localMessage: string): string {
+  if (!res?.commit) return localMessage; // saved to local files
+  return res.affectsLive
+    ? 'Saved to GitHub. A deployment was requested. Check the Publishing page to see when it is live.'
+    : 'Saved to GitHub. This change stays off the public website.';
+}

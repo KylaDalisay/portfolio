@@ -9,7 +9,8 @@
   "background": "default",
   "accent": "primary",
   "ownPage": false,
-  "order": 0,
-  "visible": false,
-  "status": "draft"
+  "order": 20,
+  "visible": true,
+  "status": "published",
+  "blocks": []
 }

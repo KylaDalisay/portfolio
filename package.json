@@ -15,7 +15,8 @@
     "db:migrate": "wrangler d1 migrations apply DB --local",
     "test:auth": "node scripts/test-auth.mjs",
     "gen:pages": "tsx scripts/gen-pages-config.ts",
-    "test:pages": "tsx scripts/gen-pages-config.ts --check"
+    "test:pages": "tsx scripts/gen-pages-config.ts --check",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

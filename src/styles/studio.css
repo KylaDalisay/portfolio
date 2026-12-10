@@ -304,3 +304,12 @@ details.data summary { cursor: pointer; color: var(--primary); font-weight: 600;
 .activity-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
 .activity-list li { display: grid; font-size: 0.9rem; }
 .activity-list .when { color: var(--muted); font-size: 0.8rem; }
+
+/* ===== Phase 11: publishing ===== */
+.pub-banner { display: grid; gap: 0.35rem; padding: 1rem 1.25rem; border-radius: var(--radius); background: var(--surface); border: 1.5px solid var(--border); border-left-width: 6px; }
+.pub-banner h3 { margin: 0; }
+.pub-banner p { margin: 0; color: var(--muted); }
+.pub-banner.ok { border-color: #2f9e6f; }
+.pub-banner.work { border-color: #1d7fb5; }
+.pub-banner.warn { border-color: #e0a100; }
+.pub-banner.bad { border-color: #d6336c; }
