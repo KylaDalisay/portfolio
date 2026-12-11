@@ -17,8 +17,12 @@ export async function call(url: string, init: { method?: string; json?: unknown 
   return data;
 }
 
+const STUDIO_API_BASE = import.meta.env.DEV
+  ? '/__studio/api'
+  : '/api/studio';
+
 export const api = (path: string, init: { method?: string; json?: unknown } = {}) =>
-  call('/__studio/api' + path, init);
+  call(STUDIO_API_BASE + path, init);
 
 export function toast(message: string, kind: 'ok' | 'error' = 'ok') {
   let box = document.getElementById('toasts');

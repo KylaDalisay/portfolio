@@ -90,7 +90,8 @@ async function api(
     body = JSON.stringify(init.json);
   }
 
-  const res = await fetch('/__studio/api' + path, {
+  const base = import.meta.env.DEV ? '/__studio/api' : '/api/studio';
+  const res = await fetch(base + path, {
     method: init.method ?? 'GET',
     headers,
     body,
