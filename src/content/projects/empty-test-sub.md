@@ -1,6 +1,6 @@
 ---
 title: Empty Test sub
-summary: This is the phase 11 testing
+summary: This is the phase 11 testing.
 category: Artificial Intelligence
 gallery: []
 tech: []
