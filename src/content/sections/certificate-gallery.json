@@ -1,0 +1,23 @@
+{
+  "title": "Certificate Gallery",
+  "template": "certificate-gallery",
+  "layout": "card-grid",
+  "columns": 3,
+  "align": "left",
+  "imageSide": "right",
+  "background": "default",
+  "accent": "primary",
+  "ownPage": false,
+  "order": 40,
+  "visible": true,
+  "status": "draft",
+  "blocks": [
+    {
+      "type": "card",
+      "title": "Certificate title",
+      "subtitle": "Issuing organization",
+      "image": "/media/profile/jmrsp-header.png",
+      "icon": "award"
+    }
+  ]
+}
