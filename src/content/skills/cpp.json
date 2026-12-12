@@ -4,5 +4,5 @@
   "icon": "/media/profile/shadow-firewall-corps-v2.png",
   "level": "Intermediate",
   "order": 2,
-  "visible": false
+  "visible": true
 }
