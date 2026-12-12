@@ -11,7 +11,8 @@
     },
     {
       "school": "Testing",
-      "degree": "ICT"
+      "degree": "ICT",
+      "expected": "20232"
     }
   ],
   "careerInterests": "I’m aiming for roles in AI, IT systems, and engineering, and I’m open to remote opportunities.",
@@ -33,5 +34,6 @@
   "github": "https://github.com/KylaDalisay",
   "linkedin": "https://www.linkedin.com/in/kyla-dalisay-0150b8269/",
   "otherLinks": [],
+  "profileImage": "/media/profile/logo.jpg",
   "resume": "/resume.pdf"
 }
