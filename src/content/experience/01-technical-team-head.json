@@ -12,6 +12,12 @@
     "Leading the second event, a showcase of robotics and computer vision projects"
   ],
   "current": true,
-  "skills": ["Leadership", "Event management", "Team coordination"],
+  "skills": [
+    "Leadership",
+    "Event management",
+    "Team coordination"
+  ],
+  "media": "/media/profile/jmrsp-header.png",
+  "visible": false,
   "status": "published"
 }
