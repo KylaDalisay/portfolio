@@ -1,5 +1,7 @@
 {
   "name": "Arduino",
   "category": "Engineering & Design",
-  "order": 4
+  "icon": "/media/profile/shadow-firewall-corps-v2.png",
+  "order": 4,
+  "visible": true
 }
