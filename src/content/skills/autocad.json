@@ -1,6 +1,8 @@
 {
   "name": "AutoCAD",
   "category": "Engineering & Design",
+  "icon": "/media/profile/shadow-firewall-corps-v2.png",
   "level": "Intermediate",
-  "order": 6
+  "order": 6,
+  "visible": true
 }
