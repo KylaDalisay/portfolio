@@ -10,7 +10,7 @@
   "ownPage": false,
   "order": 40,
   "visible": true,
-  "status": "draft",
+  "status": "published",
   "blocks": [
     {
       "type": "card",
