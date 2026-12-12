@@ -8,7 +8,7 @@
   "background": "default",
   "accent": "primary",
   "ownPage": false,
-  "order": 40,
+  "order": 20,
   "visible": true,
   "status": "published",
   "blocks": [

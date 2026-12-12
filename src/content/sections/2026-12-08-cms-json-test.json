@@ -9,7 +9,7 @@
   "background": "default",
   "accent": "primary",
   "ownPage": false,
-  "order": 20,
+  "order": 30,
   "visible": true,
   "status": "published",
   "blocks": []
