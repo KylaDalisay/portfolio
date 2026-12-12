@@ -3,7 +3,14 @@
   "position": "College of Engineering Representative",
   "organization": "Junior Mechatronics and Robotics Society of the Philippines – PnC Student Chapter",
   "description": "Represent the College of Engineering and have helped build the chapter since its founding stages, with a focus on governance and partnerships with other colleges.",
+  "responsibilities": [],
+  "achievements": [],
   "current": true,
-  "skills": ["Governance", "Partnerships", "Collaboration"],
+  "skills": [
+    "Governance",
+    "Partnerships",
+    "Collaboration"
+  ],
+  "visible": false,
   "status": "published"
 }
