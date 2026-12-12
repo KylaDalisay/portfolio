@@ -1,6 +1,6 @@
 {
   "title": "CMS JSON Test",
-  "description": "Testing JSON file creation",
+  "description": "Testing JSON file creation. Testing 2",
   "template": "text-image",
   "layout": "text",
   "columns": 3,
