@@ -2,6 +2,9 @@
   "title": "Sample Certificate Two",
   "issuer": "Issuing Organization",
   "issueDate": "2025-08",
-  "skills": ["Skill"],
+  "file": "/media/profile/jmrsp-header.png",
+  "skills": [
+    "Skill"
+  ],
   "status": "published"
 }
