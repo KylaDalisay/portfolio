@@ -11,6 +11,7 @@
     "Partnerships",
     "Collaboration"
   ],
-  "visible": false,
+  "media": "/media/profile/jmrsp-header.png",
+  "visible": true,
   "status": "published"
 }
