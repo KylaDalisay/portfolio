@@ -2,6 +2,7 @@
   "title": "Sample Certificate One and 2",
   "issuer": "Issuing Organization",
   "issueDate": "2026-01",
+  "file": "/media/profile/jmrsp-header.png",
   "skills": [
     "Skill"
   ],
